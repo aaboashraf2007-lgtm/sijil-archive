@@ -57,7 +57,7 @@ function renderCabinetFront(){
     html += '<div class="shelf-inventory"><h4>اللي على رف '+state.selectedShelf+' في دولاب '+cab+' ('+sFiles.length+' ملف)</h4>';
     if(!sFiles.length) html += '<div class="table-card"><div class="empty" style="padding:28px">الرف ده فاضي دلوقتي.</div></div>';
     else html += '<div class="table-card">'
-      + '<div class="t-head"><span>الطالب</span><span>البرنامج والدفعة</span><span>مكان الملف</span><span>الحالة</span><span></span></div>'
+      + '<div class="t-head"><span>الطالب</span><span>القسم والدفعة</span><span>مكان الملف</span><span>الحالة</span><span></span></div>'
       + sFiles.map(fileRowHtml).join('') + '</div>';
     html += '</div>';
   }

@@ -68,7 +68,7 @@ function renderResults(){
   }
   const LIMIT = 15;
   const shown = state.showAllResults ? list : list.slice(0,LIMIT);
-  box.innerHTML = '<div class="t-head"><span>الطالب</span><span>البرنامج والدفعة</span><span>مكان الملف</span><span>الحالة</span><span></span></div>'
+  box.innerHTML = '<div class="t-head"><span>الطالب</span><span>القسم والدفعة</span><span>مكان الملف</span><span>الحالة</span><span></span></div>'
     + shown.map(fileRowHtml).join('')
     + (list.length>LIMIT && !state.showAllResults
         ? '<div class="load-more"><button class="btn btn-ghost" data-action="show-all">شوف باقي النتائج ('+(list.length-LIMIT)+' ملف كمان)</button></div>'

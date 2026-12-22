@@ -1,6 +1,5 @@
 "use strict";
-/* كليات وبرامج الجامعة والدواليب والموظفين */
-/* كليات الجامعة وبرامج كل كلية */
+/* كليات الجامعة وأقسام كل كلية والدواليب */
 const FACULTY_GROUPS = [
   {id:'vet',       name:'الطب البيطري', color:'#B54708'},
   {id:'nursing',   name:'التمريض', color:'#0E7490'},
@@ -12,7 +11,7 @@ const FACULTY_GROUPS = [
 const FACULTIES = [
   {id:'vet',     name:'الطب البيطري', parent:'الطب البيطري', group:'vet', color:'#B54708', cabinets:[1]},
   {id:'nursing', name:'علوم التمريض', parent:'التمريض', group:'nursing', color:'#0E7490', cabinets:[2]},
-  {id:'sw',      name:'حوسبة وصناعة البرمجيات', parent:'الحاسبات والمعلومات والذكاء الاصطناعي', group:'computers', color:'#027A48', cabinets:[3]},
+  {id:'sw',      name:'حوسبة وصناعة البرمجيات', dept:'حوسبة وصناعة البرمجيات', sub:'علوم الحاسب CS', parent:'العلوم', group:'science', color:'#027A48', cabinets:[3]},
   {id:'ai',      name:'الذكاء الاصطناعي والروبوتات', parent:'الحاسبات والمعلومات والذكاء الاصطناعي', group:'computers', color:'#6941C6', cabinets:[4]},
   {id:'cyber',   name:'الأمن السيبراني والأدلة الجنائية', parent:'الحاسبات والمعلومات والذكاء الاصطناعي', group:'computers', color:'#175CD3', cabinets:[5]},
   {id:'acct',    name:'المحاسبة والتمويل', parent:'الأعمال', group:'business', color:'#DC6803', cabinets:[6]},
@@ -21,6 +20,7 @@ const FACULTIES = [
   {id:'pharm',   name:'فارم دي صيدلة إكلينيكية', parent:'الصيدلة', group:'pharmacy', color:'#027A48', cabinets:[8], cohorts:['2026']},
   {id:'labs',    name:'التحاليل البيولوجية والكيميائية التطبيقية', parent:'العلوم', group:'science', color:'#6941C6', cabinets:[9], cohorts:['2026']}
 ];
+function deptName(f){ return f.dept || f.name; }
 const GRAD_CABINET = 10;
 const CABINETS = {
   1:'الطب البيطري', 2:'علوم التمريض',
@@ -36,7 +36,7 @@ const SHELF_SLOTS = 35;            /* مواضع ظاهرة على كل رف */
 const CAB_CAPACITY = SHELF_SLOTS * 4;
 const EMPLOYEES = ['أ. منى الشاذلي','أ. كريم عادل','أ. هبة سامي','أ. محمود رضا'];
 const REASONS = ['استخراج بيان حالة','مراجعة ملف تحويل','استخراج شهادة قيد','تحديث بيانات الطالب','اعتماد نتيجة','مراجعة ملف التقديم'];
-const YEAR_LABEL = {1:'الفرقة الأولى',2:'الفرقة الثانية',3:'الفرقة الثالثة',4:'الفرقة الرابعة','2025':'الدفعة','2026':'دفعة 2026',grad:'خريج'};
+const YEAR_LABEL = {1:'الفرقة الأولى',2:'الفرقة الثانية',3:'الفرقة الثالثة',4:'الفرقة الرابعة','2025':'دفعة 2025','2026':'دفعة 2026',grad:'خريج'};
 const STATUS_LABEL = {in:'موجود على الرف', out:'مسحوب', late:'متأخر', closed:'مقفل'};
 /* ورق ملف الطالب عند الاستلام */
 const DOCS = [

@@ -48,7 +48,7 @@ function renderRoom(){
       + '<div style="color:var(--ink-2);font-size:13.5px;margin-top:2px">'
       + s.total+' ملف: '+s.inN+' على الرف، '+s.outN+' مسحوب'
       + (s.lateN ? '، و'+s.lateN+' متأخر' : '')
-      + '. اضغط الدولاب المنوّر عشان تشوف ملفات البرنامج على الرفوف بإطار ذهبي.</div></div>'
+      + '. اضغط الدولاب المنوّر عشان تشوف ملفات القسم على الرفوف بإطار ذهبي.</div></div>'
       + '<span class="gb-actions"><button class="btn btn-primary btn-sm" data-action="nav" data-view="faculties">رجوع للكليات والبرامج</button>'
       + '<button class="icon-btn" data-action="clear-highlight" aria-label="إلغاء التحديد">'+icon('x','sm')+'</button></span>';
   } else { banner.className = 'guide-banner'; banner.innerHTML=''; }
@@ -73,7 +73,7 @@ function renderRoom(){
       + 'style="left:'+p.left+'%;top:'+p.top+'%;width:'+p.w+'%;height:'+p.h+'%" '
       + 'data-action="plan-cab" data-cab="'+cab+'" aria-label="دولاب '+cab+' '+esc(CABINETS[cab])+'">'
       + (isHl ? '<span class="pin">الملف هنا</span>' : '')
-      + (isFacHl ? '<span class="pin">ملفات البرنامج هنا</span>' : '')
+      + (isFacHl ? '<span class="pin">ملفات القسم هنا</span>' : '')
       + '<span class="pc-name">دولاب '+cab+'</span>'
       + '<span class="pc-fac">'+esc(CABINETS[cab])+'</span>'
       + '<span class="pc-count">'+files.length+' ملف'+(outN?'<span class="pc-out"> • '+outN+' مسحوب</span>':'')

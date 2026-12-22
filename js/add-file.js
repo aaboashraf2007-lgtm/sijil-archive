@@ -1,7 +1,7 @@
 "use strict";
 /* إضافة ملف جديد */
 function fillPrograms(groupId){
-  /* البرامج بتتغير حسب الكلية المختارة */
+  /* الأقسام بتتغير حسب الكلية المختارة */
   const list = FACULTIES.filter(f=>f.group===groupId);
   document.getElementById('inFaculty').innerHTML =
     list.map(f=>'<option value="'+f.id+'">'+esc(f.name)+'</option>').join('');
@@ -13,7 +13,7 @@ function populateAddForm(){
   document.getElementById('inCabinet').innerHTML =
     CABINET_LIST.map(c=>'<option value="'+c+'">دولاب '+c+' — '+esc(CABINETS[c])+'</option>').join('');
   document.getElementById('facultyFilter').innerHTML =
-    '<option value="all">كل البرامج</option>' + FACULTIES.map(f=>'<option value="'+f.id+'">'+esc(f.parent)+' — '+esc(f.name)+'</option>').join('');
+    '<option value="all">كل الأقسام</option>' + FACULTIES.map(f=>'<option value="'+f.id+'">'+esc(f.parent)+' — '+esc(f.name)+'</option>').join('');
   document.getElementById('wdEmployee').innerHTML = EMPLOYEES.map(e=>'<option>'+esc(e)+'</option>').join('');
   document.getElementById('wdReason').innerHTML = REASONS.map(r=>'<option>'+esc(r)+'</option>').join('');
   renderDocChips();

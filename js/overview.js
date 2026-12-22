@@ -71,7 +71,7 @@ function renderOverview(){
     {task:'inventory', ic:'room', t:'اجرد دولاب أو رف', s:'عدّ اللي موجود وقارنه بالمسجل.'},
     {task:'graduate', ic:'cap', t:'ملف خريج أو سحب نهائي', s:'انقله لدواليب الخريجين أو اقفله.'},
     {task:'label', ic:'qr', t:'اطبع ملصق QR', s:'ملصق يتلزق على الملف الورقي.'},
-    {task:'faculties', ic:'archive', t:'شوف الكليات والبرامج', s:'ملفات كل برنامج ودولابه.'},
+    {task:'faculties', ic:'archive', t:'شوف الكليات والأقسام', s:'ملفات كل قسم ودولابه.'},
     {task:'report', ic:'report', t:'تقرير آخر اليوم', s:'ملخص اليوم جاهز للنسخ أو التنزيل Excel.'}
   ];
   document.getElementById('quickActions').innerHTML = tasks.map(x=>
