@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "site": "sijil-dnu",
+    "public": ".",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "firestore.rules", "افتح-الموقع-مباشرة.html"],
+    "headers": [
+      { "source": "**/*.@(html|js|css)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  }
+}
