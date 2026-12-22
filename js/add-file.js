@@ -1,8 +1,15 @@
 "use strict";
 /* إضافة ملف جديد */
-function populateAddForm(){
+function fillPrograms(groupId){
+  /* البرامج بتتغير حسب الكلية المختارة */
+  const list = FACULTIES.filter(f=>f.group===groupId);
   document.getElementById('inFaculty').innerHTML =
-    FACULTIES.map(f=>'<option value="'+f.id+'">'+esc(f.parent)+' — '+esc(f.name)+'</option>').join('');
+    list.map(f=>'<option value="'+f.id+'">'+esc(f.name)+'</option>').join('');
+}
+function populateAddForm(){
+  document.getElementById('inGroup').innerHTML =
+    FACULTY_GROUPS.map(g=>'<option value="'+g.id+'">كلية '+esc(g.name)+'</option>').join('');
+  fillPrograms(document.getElementById('inGroup').value);
   document.getElementById('inCabinet').innerHTML =
     CABINET_LIST.map(c=>'<option value="'+c+'">دولاب '+c+' — '+esc(CABINETS[c])+'</option>').join('');
   document.getElementById('facultyFilter').innerHTML =

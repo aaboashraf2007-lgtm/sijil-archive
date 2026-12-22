@@ -80,6 +80,9 @@ document.getElementById('reportCopyBtn').addEventListener('click', ()=>{
 document.getElementById('reportExcelBtn').addEventListener('click', downloadReportExcel);
 document.getElementById('labelPrintBtn').addEventListener('click', ()=> window.print());
 
+document.getElementById('inGroup').addEventListener('change', e=>{
+  fillPrograms(e.target.value); syncSuggestion(true);
+});
 document.getElementById('inFaculty').addEventListener('change', ()=> syncSuggestion(true));
 document.getElementById('inCabinet').addEventListener('change', ()=> syncSuggestion(false));
 document.getElementById('inShelf').addEventListener('change', ()=> syncSuggestion(false));

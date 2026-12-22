@@ -20,10 +20,28 @@ document.addEventListener('click', e=>{
   }
   const action = t.dataset.action, id = t.dataset.id ? +t.dataset.id : null;
   if(action==='nav'){ state.searchHint=''; switchView(t.dataset.view); }
+  else if(action==='open-group'){
+    state.selectedGroup = t.dataset.group;
+    state.selectedFaculty = null; state.selectedCohort = null;
+    renderFaculties(); window.scrollTo({top:0});
+  }
   else if(action==='open-faculty'){
     state.selectedFaculty = t.dataset.fac;
-    renderFaculties();
-    setTimeout(()=> document.getElementById('facDetail').scrollIntoView({behavior:'smooth', block:'start'}), 60);
+    state.selectedCohort = null;
+    const fac = facultyById(t.dataset.fac);
+    if(fac) state.selectedGroup = fac.group;
+    renderFaculties(); window.scrollTo({top:0});
+  }
+  else if(action==='open-cohort'){
+    state.selectedCohort = t.dataset.cohort;
+    renderFaculties(); window.scrollTo({top:0});
+  }
+  else if(action==='fac-back'){
+    const level = t.dataset.level;
+    if(level==='cohorts'){ state.selectedCohort = null; }
+    else if(level==='programs'){ state.selectedFaculty = null; state.selectedCohort = null; }
+    else { state.selectedGroup = null; state.selectedFaculty = null; state.selectedCohort = null; }
+    renderFaculties(); window.scrollTo({top:0});
   }
   else if(action==='faculty-room'){
     const fac = facultyById(t.dataset.fac);
@@ -112,10 +130,10 @@ document.addEventListener('click', e=>{
     if(!isAdmin()){ toast('ملف الخريج للأدمن بس'); return; }
     const f = fileById(id); if(!f) return;
     if(statusOf(f)!=='in'){ toast('الملف مسحوب دلوقتي، رجّعه الأول وبعدين اعمله ملف خريج'); return; }
-    if(nextPos(10, leastFullShelf(10))>SHELF_SLOTS){ toast('دولاب الخريجين مليان، محتاج مكان جديد'); return; }
+    if(nextPos(GRAD_CABINET, leastFullShelf(GRAD_CABINET))>SHELF_SLOTS){ toast('دولاب الخريجين مليان، محتاج مكان جديد'); return; }
     const from = locText(f);
     f.year = 'grad'; f.archive = true;
-    f.cabinet = 10; f.shelf = leastFullShelf(10); f.pos = nextPos(10, f.shelf);
+    f.cabinet = GRAD_CABINET; f.shelf = leastFullShelf(GRAD_CABINET); f.pos = nextPos(GRAD_CABINET, f.shelf);
     f.history.unshift({type:'transfer', at:new Date(), by:(currentUser?currentUser.name:EMPLOYEES[0]),
       note:'ملف خريج — اتنقل من '+from+' إلى '+locText(f), loc:locText(f)});
     refreshAll(); openFile(f.id);

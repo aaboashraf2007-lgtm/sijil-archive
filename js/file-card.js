@@ -35,7 +35,7 @@ function openFile(id){
     '<div class="drawer-head">'
     + studentPhoto(f,64)
     + '<div style="flex:1;min-width:0"><h3>'+esc(f.name)+'</h3>'
-    + '<div class="dh-sub">'+esc(fac.name)+' • '+YEAR_LABEL[f.year]+'</div>'
+    + '<div class="dh-sub">كلية '+esc(fac.parent)+' • '+esc(fac.name)+' • '+YEAR_LABEL[f.year]+'</div>'
     + '<span class="badge st-'+st+'" style="margin-top:6px">'+STATUS_LABEL[st]+'</span></div>'
     + '<button class="icon-btn" data-action="close-drawer" aria-label="اقفل">'+icon('x')+'</button></div>'
     + '<div class="loc-panel"><div class="lp-title">'+icon('pin','sm')+'مكان الملف في الأوضة</div>'
@@ -47,7 +47,7 @@ function openFile(id){
     + '<div class="info-cell"><div class="ic-lbl">الرقم القومي</div><div class="ic-val"><span class="ltr mono">'+f.nid+'</span>'
     + '<button class="copy-btn" data-action="copy-nid" data-nid="'+f.nid+'" aria-label="انسخ الرقم القومي">'+icon('copy','sm')+'</button></div></div>'
     + '<div class="info-cell"><div class="ic-lbl">كود الطالب</div><div class="ic-val"><span class="ltr">'+esc(f.seat)+'</span></div></div>'
-    + '<div class="info-cell"><div class="ic-lbl">الكلية والبرنامج</div><div class="ic-val">'+esc(fac.name)+'</div></div>'
+    + '<div class="info-cell"><div class="ic-lbl">الكلية / البرنامج / الدفعة</div><div class="ic-val" style="font-size:14px">كلية '+esc(fac.parent)+'<br>'+esc(fac.name)+' • '+YEAR_LABEL[f.year]+'</div></div>'
     + '<div class="info-cell"><div class="ic-lbl">الملف دخل الأرشيف</div><div class="ic-val" style="font-size:14px">'+fmtDate(f.depositedAt)+'</div></div>'
     + '</div>'
     + '<div class="docs-panel"><h4>ورق الملف'

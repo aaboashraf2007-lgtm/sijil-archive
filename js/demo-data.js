@@ -4,7 +4,7 @@ const state = {
   files:[], view:'overview', query:'',
   filters:{faculty:'all', year:'all', status:'all'},
   selectedCabinet:1, selectedShelf:null, highlightId:null, openId:null,
-  selectedFaculty:null, highlightFaculty:null, searchHint:'', addDocs:{},
+  selectedGroup:null, selectedFaculty:null, selectedCohort:null, highlightFaculty:null, searchHint:'', addDocs:{},
   roomMode:'plan', logType:'all', showAllResults:false
 };
 let fileSeq = 0;

@@ -34,7 +34,7 @@ function fileRowHtml(f){
     + '<span class="t-sub">كود الطالب <span class="ltr">'+esc(f.seat)+'</span>'
     + (!f.closed && missingDocs(f).length ? ' • <span style="color:var(--red);font-weight:600">ورقه ناقص ('+missingDocs(f).length+')</span>' : '')
     + '</span></span></span>'
-    + '<span class="t-cell t-meta"><b>'+esc(fac.name)+'</b><br>'+YEAR_LABEL[f.year]+'</span>'
+    + '<span class="t-cell t-meta"><b>'+esc(fac.name)+'</b><br>كلية '+esc(fac.parent)+' • '+YEAR_LABEL[f.year]+'</span>'
     + '<span class="t-loc"><span class="loc-chip">'+icon('pin','sm')+'دولاب '+f.cabinet+' • رف '+f.shelf+' • موضع '+f.pos+'</span></span>'
     + '<span class="t-status"><span class="badge st-'+st+'">'+STATUS_LABEL[st]+'</span></span>'
     + icon('chevL','row-chev') + '</button>';

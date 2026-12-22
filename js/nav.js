@@ -14,7 +14,7 @@ function renderNav(){
     '<button class="nav-item'+(state.view===n.id?' active':'')+'" data-action="nav" data-view="'+n.id+'">'
     + icon(n.icon) + esc(n.label)
     + (n.id==='overview' && late ? '<span class="cnt alert" title="ملفات متأخرة">'+late+'</span>' : '')
-    + (n.id==='faculties' ? '<span class="cnt">'+FACULTIES.length+'</span>' : '')
+    + (n.id==='faculties' ? '<span class="cnt">'+FACULTY_GROUPS.length+'</span>' : '')
     + (n.id==='search' ? '<span class="cnt">'+state.files.length+'</span>' : '')
     + '</button>').join('');
   document.getElementById('mobileNav').innerHTML = NAV.map(n=>

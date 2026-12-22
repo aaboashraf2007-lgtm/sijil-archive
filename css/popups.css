@@ -43,6 +43,17 @@
   .fac-total span{color:var(--ink-2);font-size:13px;font-weight:500}
   .fac-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .fac-detail{margin-top:18px}
+  /* برامج ودفعات: جنب بعض على قد عددهم */
+  .fac-grid-prog{grid-template-columns:repeat(auto-fit,minmax(240px,380px));justify-content:start}
+  @media (max-width:640px){.fac-grid-prog{grid-template-columns:minmax(0,1fr)}}
+  /* شريط الطريق وأزرار الرجوع */
+  .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:12px;
+    color:var(--ink-2);font-size:13.5px;font-weight:600}
+  .crumbs button{color:var(--ink-2);font-weight:600;padding:2px 4px;border-radius:6px}
+  .crumbs button:hover{color:var(--ink);text-decoration:underline}
+  .crumbs b{color:var(--ink)}
+  .fac-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+  .fac-nav-actions{display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
   /* شغل النهاردة والتقرير */
   .doc-chips{display:flex;flex-wrap:wrap;gap:8px}
   .doc-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:var(--surface);
