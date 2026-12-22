@@ -1,0 +1,6 @@
+/* صورة الطالب الدائرية جنب الاسم */
+.student-photo{border-radius:50%;object-fit:cover;flex:none;display:block;
+  border:2px solid #fff;box-shadow:0 1px 5px rgba(16,36,62,.28);background:#E8EEF5}
+.drawer-head .student-photo{border-width:3px}
+.photo-upload{display:flex;align-items:center;gap:14px}
+.photo-upload .student-photo{width:64px;height:64px}

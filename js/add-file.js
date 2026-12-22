@@ -54,7 +54,7 @@ function addFileRecord(data){
     faculty:data.faculty, year:data.year, status:'in',
     cabinet:loc.cabinet, shelf:loc.shelf, pos:loc.pos,
     holder:null, withdrawnAt:null, dueAt:null, reason:null,
-    docs:data.docs || {}, depositedAt:new Date(), history:[] };
+    docs:data.docs || {}, photo:data.photo || null, depositedAt:new Date(), history:[] };
   f.history.push({type:'deposit', at:new Date(), by:EMPLOYEES[0], note:'تم وضع الملف في '+locText(f), loc:locText(f)});
   state.files.push(f);
   return f;

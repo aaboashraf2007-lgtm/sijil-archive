@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/popups.css">
   <link rel="stylesheet" href="css/mobile.css">
   <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/photo.css">
 </head>
 <body>
 
@@ -233,6 +234,14 @@
                 </div>
               </div>
               <div class="field full" style="margin-top:16px">
+                <label>صورة الطالب</label>
+                <div class="photo-upload">
+                  <span id="photoPreview"></span>
+                  <label class="btn btn-ghost" for="inPhoto" style="cursor:pointer">اختر صورة</label>
+                  <input type="file" id="inPhoto" accept="image/*" hidden>
+                </div>
+              </div>
+              <div class="field full" style="margin-top:16px">
                 <label>راجع ورق الطالب — علّم على اللي استلمته</label>
                 <div class="doc-chips" id="docChips"></div>
                 <p class="docs-note" id="docsNote" role="status"></p>
@@ -405,6 +414,7 @@
   <script src="js/icons.js"></script>
   <script src="js/data.js"></script>
   <script src="js/helpers.js"></script>
+  <script src="js/photo.js"></script>
   <script src="js/demo-data.js"></script>
   <script src="js/files.js"></script>
   <script src="js/nav.js"></script>

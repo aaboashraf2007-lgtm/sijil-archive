@@ -16,7 +16,7 @@ function renderLog(){
       + list.slice(0,40).map(({f,h})=>{
           const fac = facultyById(f.faculty), m = meta[h.type];
           return '<button class="t-row" data-action="open-file" data-id="'+f.id+'">'
-            + '<span class="t-student"><span class="feed-ic" style="background:'+m[1]+';color:'+m[2]+'">'+icon(m[0],'sm')+'</span>'
+            + '<span class="t-student">'+studentPhoto(f,42)
             + '<span style="min-width:0"><span class="t-name" style="display:block">'+esc(f.name)+'</span>'
             + '<span class="t-sub">'+esc(fac.name)+' • '+YEAR_LABEL[f.year]+'</span></span></span>'
             + '<span class="t-cell t-meta"><b>'+m[3]+'</b><br>'+esc(h.by)+(h.note?' • '+esc(h.note):'')+'</span>'

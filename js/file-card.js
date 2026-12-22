@@ -33,7 +33,7 @@ function openFile(id){
   }).join('');
   document.getElementById('drawer').innerHTML =
     '<div class="drawer-head">'
-    + '<span class="avatar" style="background:'+fac.color+'">'+esc(initials(f.name))+'</span>'
+    + studentPhoto(f,64)
     + '<div style="flex:1;min-width:0"><h3>'+esc(f.name)+'</h3>'
     + '<div class="dh-sub">'+esc(fac.name)+' • '+YEAR_LABEL[f.year]+'</div>'
     + '<span class="badge st-'+st+'" style="margin-top:6px">'+STATUS_LABEL[st]+'</span></div>'

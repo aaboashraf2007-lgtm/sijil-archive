@@ -37,7 +37,7 @@ function renderOverview(){
         const fac = facultyById(f.faculty);
         const days = Math.max(1, Math.round((Date.now()-f.dueAt.getTime())/DAY));
         return '<button class="mini-row" data-action="open-file" data-id="'+f.id+'">'
-          + '<span class="avatar" style="background:'+fac.color+';width:38px;height:38px;font-size:14px">'+esc(initials(f.name))+'</span>'
+          + studentPhoto(f,40)
           + '<span class="mr-main"><span class="mr-name">'+esc(f.name)+'</span>'
           + '<span class="mr-sub" style="display:block">مع '+esc(f.holder)+' • مكانها '+locText(f)+'</span></span>'
           + '<span class="badge st-late">متأخر '+days+' يوم</span></button>';
@@ -88,7 +88,7 @@ function renderOverview(){
     + feed.slice(0,5).map(({f,h})=>{
         const m = feedMeta[h.type];
         return '<button class="mini-row" data-action="open-file" data-id="'+f.id+'">'
-          + '<span class="feed-ic" style="background:'+m[1]+';color:'+m[2]+'">'+icon(m[0],'sm')+'</span>'
+          + studentPhoto(f,40)
           + '<span class="mr-main"><span class="mr-name">'+m[3]+' '+esc(f.name)+'</span>'
           + '<span class="mr-sub" style="display:block">'+esc(h.by)+' • '+relDays(h.at)+' • '+locText(f)+'</span></span></button>';
       }).join('');

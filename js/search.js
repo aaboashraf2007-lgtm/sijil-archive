@@ -22,7 +22,7 @@ function searchFiles(query){
 function fileRowHtml(f){
   const fac = facultyById(f.faculty), st = statusOf(f);
   return '<button class="t-row" data-action="open-file" data-id="'+f.id+'">'
-    + '<span class="t-student"><span class="avatar" style="background:'+fac.color+'">'+esc(initials(f.name))+'</span>'
+    + '<span class="t-student">'+studentPhoto(f,42)
     + '<span style="min-width:0"><span class="t-name" style="display:block">'+esc(f.name)+'</span>'
     + '<span class="t-sub">رقم جلوس <span class="ltr">'+esc(f.seat)+'</span>'
     + (!f.closed && missingDocs(f).length ? ' • <span style="color:var(--red);font-weight:600">ورقه ناقص ('+missingDocs(f).length+')</span>' : '')
@@ -74,7 +74,7 @@ function renderGlobalResults(){
     ? list.map(f=>{
         const fac = facultyById(f.faculty), st = statusOf(f);
         return '<button class="gs-item" data-action="open-file" data-id="'+f.id+'">'
-          + '<span class="avatar" style="background:'+fac.color+';width:36px;height:36px;font-size:13px">'+esc(initials(f.name))+'</span>'
+          + studentPhoto(f,38)
           + '<span class="gs-main"><span class="gs-name">'+esc(f.name)+'</span>'
           + '<span class="gs-sub" style="display:block">'+esc(fac.name)+' • '+locText(f)+'</span></span>'
           + '<span class="badge st-'+st+'">'+STATUS_LABEL[st]+'</span></button>';

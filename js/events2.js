@@ -104,12 +104,13 @@ document.getElementById('addForm').addEventListener('submit', e=>{
     year: +document.getElementById('inYear').value,
     cabinet: +document.getElementById('inCabinet').value,
     shelf: +document.getElementById('inShelf').value,
-    docs: Object.assign({}, state.addDocs)
+    docs: Object.assign({}, state.addDocs), photo: pendingPhoto
   });
   document.getElementById('inName').value='';
   document.getElementById('inNid').value='';
   document.getElementById('inSeat').value='';
-  state.addDocs = {};
+  state.addDocs = {}; pendingPhoto = null;
+  document.getElementById('inPhoto').value=''; showPhotoPreview();
   renderDocChips();
   syncSuggestion(true);
   refreshAll();
@@ -149,3 +150,18 @@ document.getElementById('csvFile').addEventListener('change', e=>{
   };
   reader.readAsText(file);
 });
+
+/* معاينة صورة الطالب قبل الحفظ */
+function showPhotoPreview(){
+  const name = document.getElementById('inName').value.trim() || 'طالب جديد';
+  document.getElementById('photoPreview').innerHTML =
+    studentPhoto({name:name, faculty:document.getElementById('inFaculty').value, photo:pendingPhoto}, 64);
+}
+document.getElementById('inPhoto').addEventListener('change', e=>{
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{ pendingPhoto = reader.result; showPhotoPreview(); };
+  reader.readAsDataURL(file);
+});
+document.getElementById('inName').addEventListener('input', showPhotoPreview);
+showPhotoPreview();
