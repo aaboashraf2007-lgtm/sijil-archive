@@ -112,10 +112,10 @@ document.addEventListener('click', e=>{
     if(!isAdmin()){ toast('ملف الخريج للأدمن بس'); return; }
     const f = fileById(id); if(!f) return;
     if(statusOf(f)!=='in'){ toast('الملف مسحوب دلوقتي، رجّعه الأول وبعدين اعمله ملف خريج'); return; }
-    if(nextPos(8, leastFullShelf(8))>SHELF_SLOTS){ toast('دولاب الخريجين مليان، محتاج مكان جديد'); return; }
+    if(nextPos(10, leastFullShelf(10))>SHELF_SLOTS){ toast('دولاب الخريجين مليان، محتاج مكان جديد'); return; }
     const from = locText(f);
     f.year = 'grad'; f.archive = true;
-    f.cabinet = 8; f.shelf = leastFullShelf(8); f.pos = nextPos(8, f.shelf);
+    f.cabinet = 10; f.shelf = leastFullShelf(10); f.pos = nextPos(10, f.shelf);
     f.history.unshift({type:'transfer', at:new Date(), by:(currentUser?currentUser.name:EMPLOYEES[0]),
       note:'ملف خريج — اتنقل من '+from+' إلى '+locText(f), loc:locText(f)});
     refreshAll(); openFile(f.id);

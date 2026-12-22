@@ -10,7 +10,7 @@ function renderCabinetFront(){
     + (outN?' • '+outN+' مسحوب':'') + (lateN?' • '+lateN+' متأخر':'')
     + ' — اضغط أي رف عشان تشوف اللي عليه، أو أي ملف عشان تفتح بطاقته</span>'
     + '<div class="cab-tabs" role="group" aria-label="اختيار الدولاب">'
-    + [1,2,3,4,5,6,7,8,9].map(c=>'<button class="cab-tab'+(c===cab?' active':'')+'" data-action="plan-cab" data-cab="'+c+'" aria-label="دولاب '+c+'">'+c+'</button>').join('')
+    + CABINET_LIST.map(c=>'<button class="cab-tab'+(c===cab?' active':'')+'" data-action="plan-cab" data-cab="'+c+'" aria-label="دولاب '+c+'">'+c+'</button>').join('')
     + '</div></div>';
   html += '<div class="cabinet-front">';
   for(let shelf=1; shelf<=4; shelf++){
@@ -57,7 +57,7 @@ function renderCabinetFront(){
     html += '<div class="shelf-inventory"><h4>اللي على رف '+state.selectedShelf+' في دولاب '+cab+' ('+sFiles.length+' ملف)</h4>';
     if(!sFiles.length) html += '<div class="table-card"><div class="empty" style="padding:28px">الرف ده فاضي دلوقتي.</div></div>';
     else html += '<div class="table-card">'
-      + '<div class="t-head"><span>الطالب</span><span>الكلية والفرقة</span><span>مكان الملف</span><span>الحالة</span><span></span></div>'
+      + '<div class="t-head"><span>الطالب</span><span>البرنامج والدفعة</span><span>مكان الملف</span><span>الحالة</span><span></span></div>'
       + sFiles.map(fileRowHtml).join('') + '</div>';
     html += '</div>';
   }

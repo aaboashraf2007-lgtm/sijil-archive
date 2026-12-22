@@ -47,7 +47,7 @@ function openFile(id){
     + '<div class="info-cell"><div class="ic-lbl">الرقم القومي</div><div class="ic-val"><span class="ltr mono">'+f.nid+'</span>'
     + '<button class="copy-btn" data-action="copy-nid" data-nid="'+f.nid+'" aria-label="انسخ الرقم القومي">'+icon('copy','sm')+'</button></div></div>'
     + '<div class="info-cell"><div class="ic-lbl">رقم الجلوس</div><div class="ic-val"><span class="ltr">'+esc(f.seat)+'</span></div></div>'
-    + '<div class="info-cell"><div class="ic-lbl">الكلية</div><div class="ic-val">'+esc(fac.name)+'</div></div>'
+    + '<div class="info-cell"><div class="ic-lbl">الكلية والبرنامج</div><div class="ic-val">'+esc(fac.name)+'</div></div>'
     + '<div class="info-cell"><div class="ic-lbl">الملف دخل الأرشيف</div><div class="ic-val" style="font-size:14px">'+fmtDate(f.depositedAt)+'</div></div>'
     + '</div>'
     + '<div class="docs-panel"><h4>ورق الملف'

@@ -2,7 +2,7 @@
 /* القائمة والتنقل بين الصفحات */
 const NAV = [
   {id:'overview', label:'نظرة عامة',    icon:'home'},
-  {id:'faculties',label:'الكليات',      icon:'cap'},
+  {id:'faculties',label:'الكليات والبرامج',      icon:'cap'},
   {id:'search',   label:'فين مكانه؟',  icon:'search'},
   {id:'room',     label:'أوضة الشؤون',  icon:'room'},
   {id:'add',      label:'ضيف ملف جديد', icon:'plus'},

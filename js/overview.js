@@ -49,7 +49,7 @@ function renderOverview(){
     '<div class="card-head"><div><h3>'+icon('gauge')+'الدواليب مليانة قد إيه؟</h3>'
     + '<p class="card-sub">اضغط أي دولاب عشان تشوف رفوفه في الأوضة.</p></div></div>'
     + '<div class="heat-grid">'
-    + [1,2,3,4,5,6,7,8,9].map(c=>{
+    + CABINET_LIST.map(c=>{
         const pct = cabinetFill(c);
         return '<button class="heat-cell" data-action="goto-cabinet" data-cab="'+c+'">'
           + '<span class="hc-name">دولاب '+c+'</span>'
@@ -71,7 +71,7 @@ function renderOverview(){
     {task:'inventory', ic:'room', t:'اجرد دولاب أو رف', s:'عدّ اللي موجود وقارنه بالمسجل.'},
     {task:'graduate', ic:'cap', t:'ملف خريج أو سحب نهائي', s:'انقله لدواليب الخريجين أو اقفله.'},
     {task:'label', ic:'qr', t:'اطبع ملصق QR', s:'ملصق يتلزق على الملف الورقي.'},
-    {task:'faculties', ic:'archive', t:'شوف الكليات', s:'ملفات كل كلية ودواليبها.'},
+    {task:'faculties', ic:'archive', t:'شوف الكليات والبرامج', s:'ملفات كل برنامج ودولابه.'},
     {task:'report', ic:'report', t:'تقرير آخر اليوم', s:'ملخص اليوم جاهز للنسخ أو التنزيل Excel.'}
   ];
   document.getElementById('quickActions').innerHTML = tasks.map(x=>

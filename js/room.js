@@ -1,11 +1,11 @@
 "use strict";
 /* رسمة الأوضة */
 const PLAN_POS = {
-  1:{left:82.3,top:4,w:15.2,h:21}, 2:{left:65.6,top:4,w:15.2,h:21},
-  3:{left:48.9,top:4,w:15.2,h:21}, 4:{left:32.2,top:4,w:15.2,h:21},
-  5:{left:15.5,top:4,w:15.2,h:21},
-  6:{left:2.5,top:30,w:11,h:18}, 7:{left:2.5,top:51,w:11,h:18},
-  8:{left:86.5,top:30,w:11,h:27}, 9:{left:2.5,top:72,w:11,h:24}
+  1:{left:84,top:4,w:13.5,h:21}, 2:{left:69.5,top:4,w:13.5,h:21},
+  3:{left:55,top:4,w:13.5,h:21}, 4:{left:40.5,top:4,w:13.5,h:21},
+  5:{left:26,top:4,w:13.5,h:21}, 6:{left:11.5,top:4,w:13.5,h:21},
+  7:{left:2.5,top:30,w:11,h:18}, 8:{left:2.5,top:51,w:11,h:18},
+  9:{left:2.5,top:72,w:11,h:24}, 10:{left:86.5,top:30,w:11,h:27}
 };
 function guidePathSvg(hl){
   if(!hl) return '';
@@ -45,12 +45,12 @@ function renderRoom(){
     const cabsTxt = fac.cabinets.length>1 ? 'دواليب '+fac.cabinets.join(' و') : 'دولاب '+fac.cabinets[0];
     banner.className = 'guide-banner show';
     banner.innerHTML = '<span class="gb-ic" style="background:'+fac.color+'">'+icon('cap','lg')+'</span>'
-      + '<div style="flex:1;min-width:220px"><b>ملفات كلية '+esc(fac.name)+' منوّرة في '+cabsTxt+'</b>'
+      + '<div style="flex:1;min-width:220px"><b>ملفات '+esc(fac.name)+' منوّرة في '+cabsTxt+'</b>'
       + '<div style="color:var(--ink-2);font-size:13.5px;margin-top:2px">'
       + s.total+' ملف: '+s.inN+' على الرف، '+s.outN+' مسحوب'
       + (s.lateN ? '، و'+s.lateN+' متأخر' : '')
-      + '. اضغط الدولاب المنوّر عشان تشوف ملفات الكلية على الرفوف بإطار ذهبي.</div></div>'
-      + '<span class="gb-actions"><button class="btn btn-primary btn-sm" data-action="nav" data-view="faculties">رجوع للكليات</button>'
+      + '. اضغط الدولاب المنوّر عشان تشوف ملفات البرنامج على الرفوف بإطار ذهبي.</div></div>'
+      + '<span class="gb-actions"><button class="btn btn-primary btn-sm" data-action="nav" data-view="faculties">رجوع للكليات والبرامج</button>'
       + '<button class="icon-btn" data-action="clear-highlight" aria-label="إلغاء التحديد">'+icon('x','sm')+'</button></span>';
   } else { banner.className = 'guide-banner'; banner.innerHTML=''; }
 
@@ -62,7 +62,7 @@ function renderRoom(){
   html += '<div class="plan-desk" style="left:35%;top:72%;width:30%;height:19%">'
     + '<span class="pd-t">مكتب شؤون الطلاب</span><span class="pd-s">استلام وتسليم الملفات</span></div>';
   html += guidePathSvg(hl);
-  for(let cab=1; cab<=9; cab++){
+  for(let cab=1; cab<=10; cab++){
     const p = PLAN_POS[cab], files = cabinetFiles(cab);
     const outN = files.filter(f=>statusOf(f)!=='in').length;
     const pct = cabinetFill(cab);
@@ -74,7 +74,7 @@ function renderRoom(){
       + 'style="left:'+p.left+'%;top:'+p.top+'%;width:'+p.w+'%;height:'+p.h+'%" '
       + 'data-action="plan-cab" data-cab="'+cab+'" aria-label="دولاب '+cab+' '+esc(CABINETS[cab])+'">'
       + (isHl ? '<span class="pin">الملف هنا</span>' : '')
-      + (isFacHl ? '<span class="pin">ملفات الكلية هنا</span>' : '')
+      + (isFacHl ? '<span class="pin">ملفات البرنامج هنا</span>' : '')
       + '<span class="pc-name">دولاب '+cab+'</span>'
       + '<span class="pc-fac">'+esc(CABINETS[cab])+'</span>'
       + '<span class="pc-count">'+files.length+' ملف'+(outN?'<span class="pc-out"> • '+outN+' مسحوب</span>':'')

@@ -1,5 +1,5 @@
 "use strict";
-/* صفحة الكليات */
+/* صفحة الكليات والبرامج */
 function facultyFiles(id){ return state.files.filter(f=>f.faculty===id && !f.closed); }
 function facultyStats(id){
   const list = facultyFiles(id);
@@ -11,13 +11,17 @@ function facultyStats(id){
   };
 }
 function renderFaculties(){
+  let lastParent = '';
   document.getElementById('facGrid').innerHTML = FACULTIES.map(fac=>{
+    const head = fac.parent !== lastParent
+      ? '<h3 class="fac-parent">كلية '+esc(fac.parent)+'</h3>' : '';
+    lastParent = fac.parent;
     const s = facultyStats(fac.id);
     const cabsTxt = fac.cabinets.length>1
       ? 'دواليب '+fac.cabinets.join(' و')
       : 'دولاب '+fac.cabinets[0];
-    return '<button class="fac-card'+(state.selectedFaculty===fac.id?' selected':'')+'" '
-      + 'data-action="open-faculty" data-fac="'+fac.id+'" aria-label="كلية '+esc(fac.name)+'">'
+    return head + '<button class="fac-card'+(state.selectedFaculty===fac.id?' selected':'')+'" '
+      + 'data-action="open-faculty" data-fac="'+fac.id+'" aria-label="برنامج '+esc(fac.name)+'">'
       + '<span class="fac-top"><span class="fac-ic" style="background:'+fac.color+'">'+icon('cap','lg')+'</span>'
       + '<span><span class="fac-name" style="display:block">'+esc(fac.name)+'</span>'
       + '<span class="fac-cabs">'+cabsTxt+' في أوضة الشؤون</span></span></span>'
@@ -33,7 +37,7 @@ function renderFaculties(){
   const fac = FACULTIES.find(f=>f.id===state.selectedFaculty);
   if(!fac){
     detail.innerHTML = '<p class="empty-note" style="text-align:center;padding:18px 0">'
-      + 'اضغط أي كلية من فوق عشان تشوف ملفاتها هنا.</p>';
+      + 'اضغط أي برنامج من فوق عشان تشوف ملفاته هنا.</p>';
     return;
   }
   const s = facultyStats(fac.id);
@@ -41,7 +45,7 @@ function renderFaculties(){
     .sort((a,b)=> String(a.year).localeCompare(String(b.year)) || a.name.localeCompare(b.name,'ar'));
   detail.innerHTML =
     '<div class="view-head" style="margin-bottom:14px"><div>'
-    + '<h2 style="font-size:20px">ملفات كلية '+esc(fac.name)+'</h2>'
+    + '<h2 style="font-size:20px">ملفات '+esc(fac.name)+' — كلية '+esc(fac.parent)+'</h2>'
     + '<p class="vh-sub">'+s.total+' ملف: '+s.inN+' على الرف، '+s.outN+' مسحوب'
     + (s.lateN ? '، و'+s.lateN+' متأخر لازم يرجع' : '') + '. اضغط أي ملف عشان تفتح بطاقته.</p></div>'
     + '<div class="vh-actions">'
@@ -49,7 +53,8 @@ function renderFaculties(){
     + '<button class="btn btn-ghost" data-action="faculty-search" data-fac="'+fac.id+'">'+icon('search')+'دور جواها</button>'
     + '</div></div>'
     + '<div class="table-card">'
-    + '<div class="t-head"><span>الطالب</span><span>الكلية والفرقة</span><span>مكان الملف</span><span>الحالة</span><span></span></div>'
-    + list.map(fileRowHtml).join('')
+    + '<div class="t-head"><span>الطالب</span><span>البرنامج والدفعة</span><span>مكان الملف</span><span>الحالة</span><span></span></div>'
+    + (list.length ? list.map(fileRowHtml).join('')
+      : '<div class="empty" style="padding:28px">لسه مفيش ملفات مسجلة في البرنامج ده.</div>')
     + '</div>';
 }

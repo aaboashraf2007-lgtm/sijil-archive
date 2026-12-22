@@ -136,8 +136,8 @@ document.getElementById('addForm').addEventListener('submit', e=>{
 
 document.getElementById('csvTemplateBtn').addEventListener('click', ()=>{
   const csv = 'الاسم,الرقم القومي,رقم الجلوس,الكلية,الفرقة\n'
-    + 'مثال: طالب تجريبي أول,30501011800001,2401,طب الأسنان,1\n'
-    + 'مثال: طالبة تجريبية ثانية,30602021800002,2402,الحاسبات والمعلومات,2\n';
+    + 'مثال: طالب أول,30501011800001,2401,حوسبة وصناعة البرمجيات,2025\n'
+    + 'مثال: طالبة ثانية,30602021800002,2402,علوم التمريض,2025\n';
   const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);

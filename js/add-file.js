@@ -2,11 +2,11 @@
 /* إضافة ملف جديد */
 function populateAddForm(){
   document.getElementById('inFaculty').innerHTML =
-    FACULTIES.map(f=>'<option value="'+f.id+'">'+esc(f.name)+'</option>').join('');
+    FACULTIES.map(f=>'<option value="'+f.id+'">'+esc(f.parent)+' — '+esc(f.name)+'</option>').join('');
   document.getElementById('inCabinet').innerHTML =
-    [1,2,3,4,5,6,7,8,9].map(c=>'<option value="'+c+'">دولاب '+c+' — '+esc(CABINETS[c])+'</option>').join('');
+    CABINET_LIST.map(c=>'<option value="'+c+'">دولاب '+c+' — '+esc(CABINETS[c])+'</option>').join('');
   document.getElementById('facultyFilter').innerHTML =
-    '<option value="all">كل الكليات</option>' + FACULTIES.map(f=>'<option value="'+f.id+'">'+esc(f.name)+'</option>').join('');
+    '<option value="all">كل البرامج</option>' + FACULTIES.map(f=>'<option value="'+f.id+'">'+esc(f.parent)+' — '+esc(f.name)+'</option>').join('');
   document.getElementById('wdEmployee').innerHTML = EMPLOYEES.map(e=>'<option>'+esc(e)+'</option>').join('');
   document.getElementById('wdReason').innerHTML = REASONS.map(r=>'<option>'+esc(r)+'</option>').join('');
   renderDocChips();
@@ -84,7 +84,8 @@ function importCsv(text){
                                 || normalizeAr(f.name).includes(normalizeAr(facultyName)));
     if(!fac){ skipped++; return; }
     let year = parseInt(String(yearRaw||'').replace(/[^\d]/g,''),10);
-    if(!(year>=1&&year<=4)){
+    if(year===2025 || year===2026) year = String(year);
+    else if(!(year>=1&&year<=4)){
       const y = normalizeAr(yearRaw||'');
       year = y.includes('ثاني')?2 : y.includes('ثالث')?3 : y.includes('رابع')?4 : 1;
     }

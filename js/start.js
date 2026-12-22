@@ -13,6 +13,6 @@ document.getElementById('reportExcelBtn').innerHTML = icon('download')+'تنزي
 /* دوس على سِجِل يرجعك للقايمة الرئيسية */
 document.getElementById('brandHome').onclick = function(){ switchView('overview'); };
 
-buildDemoData();
+buildStudents();
 populateAddForm();
 switchView('overview');
