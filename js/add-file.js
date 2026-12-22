@@ -4,7 +4,7 @@ function populateAddForm(){
   document.getElementById('inFaculty').innerHTML =
     FACULTIES.map(f=>'<option value="'+f.id+'">'+esc(f.name)+'</option>').join('');
   document.getElementById('inCabinet').innerHTML =
-    [1,2,3,4,5,6,7,8].map(c=>'<option value="'+c+'">دولاب '+c+' — '+esc(CABINETS[c])+'</option>').join('');
+    [1,2,3,4,5,6,7,8,9].map(c=>'<option value="'+c+'">دولاب '+c+' — '+esc(CABINETS[c])+'</option>').join('');
   document.getElementById('facultyFilter').innerHTML =
     '<option value="all">كل الكليات</option>' + FACULTIES.map(f=>'<option value="'+f.id+'">'+esc(f.name)+'</option>').join('');
   document.getElementById('wdEmployee').innerHTML = EMPLOYEES.map(e=>'<option>'+esc(e)+'</option>').join('');
@@ -79,7 +79,7 @@ function importCsv(text){
     const cols = parseCsvLine(line);
     const name = cols[0], nid = String(cols[1]||'').replace(/\D/g,''), seat = cols[2];
     const facultyName = cols[3], yearRaw = cols[4];
-    if(!name || nid.length!==14 || state.files.some(f=>f.nid===nid)){ skipped++; return; }
+    if(!name || (nid && nid.length!==14) || (nid && state.files.some(f=>f.nid===nid))){ skipped++; return; }
     const fac = facultyName && FACULTIES.find(f=> normalizeAr(facultyName).includes(normalizeAr(f.name))
                                 || normalizeAr(f.name).includes(normalizeAr(facultyName)));
     if(!fac){ skipped++; return; }
@@ -89,7 +89,7 @@ function importCsv(text){
       year = y.includes('ثاني')?2 : y.includes('ثالث')?3 : y.includes('رابع')?4 : 1;
     }
     const docs = {}; DOCS.forEach(d=>{ docs[d.id] = true; });
-    addFileRecord({name, nid, seat:String(seat||'').replace(/\D/g,'')||'—', faculty:fac.id, year, docs});
+    addFileRecord({name, nid:nid||'—', seat:String(seat||'').replace(/\D/g,'')||'—', faculty:fac.id, year, docs});
     added++;
   });
   return {added, skipped};

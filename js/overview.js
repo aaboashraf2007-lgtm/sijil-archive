@@ -49,7 +49,7 @@ function renderOverview(){
     '<div class="card-head"><div><h3>'+icon('gauge')+'الدواليب مليانة قد إيه؟</h3>'
     + '<p class="card-sub">اضغط أي دولاب عشان تشوف رفوفه في الأوضة.</p></div></div>'
     + '<div class="heat-grid">'
-    + [1,2,3,4,5,6,7,8].map(c=>{
+    + [1,2,3,4,5,6,7,8,9].map(c=>{
         const pct = cabinetFill(c);
         return '<button class="heat-cell" data-action="goto-cabinet" data-cab="'+c+'">'
           + '<span class="hc-name">دولاب '+c+'</span>'

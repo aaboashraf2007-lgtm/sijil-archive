@@ -39,7 +39,7 @@ function openTransfer(id){
   document.getElementById('trSub').textContent =
     'ملف '+f.name+' دلوقتي في '+locText(f)+'. اختار مكانه الجديد وهنسجل النقل في سجل الحركات.';
   document.getElementById('trCabinet').innerHTML =
-    [1,2,3,4,5,6,7,8].map(c=>'<option value="'+c+'"'+(c===f.cabinet?' selected':'')+'>دولاب '+c+' — '+esc(CABINETS[c])+'</option>').join('');
+    [1,2,3,4,5,6,7,8,9].map(c=>'<option value="'+c+'"'+(c===f.cabinet?' selected':'')+'>دولاب '+c+' — '+esc(CABINETS[c])+'</option>').join('');
   document.getElementById('trShelf').value = String(leastFullShelf(f.cabinet));
   syncTransferNote();
   openModal('transferModal');

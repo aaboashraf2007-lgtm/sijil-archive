@@ -10,7 +10,7 @@ function renderCabinetFront(){
     + (outN?' • '+outN+' مسحوب':'') + (lateN?' • '+lateN+' متأخر':'')
     + ' — اضغط أي رف عشان تشوف اللي عليه، أو أي ملف عشان تفتح بطاقته</span>'
     + '<div class="cab-tabs" role="group" aria-label="اختيار الدولاب">'
-    + [1,2,3,4,5,6,7,8].map(c=>'<button class="cab-tab'+(c===cab?' active':'')+'" data-action="plan-cab" data-cab="'+c+'" aria-label="دولاب '+c+'">'+c+'</button>').join('')
+    + [1,2,3,4,5,6,7,8,9].map(c=>'<button class="cab-tab'+(c===cab?' active':'')+'" data-action="plan-cab" data-cab="'+c+'" aria-label="دولاب '+c+'">'+c+'</button>').join('')
     + '</div></div>';
   html += '<div class="cabinet-front">';
   for(let shelf=1; shelf<=4; shelf++){

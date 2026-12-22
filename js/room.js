@@ -4,8 +4,8 @@ const PLAN_POS = {
   1:{left:82.3,top:4,w:15.2,h:21}, 2:{left:65.6,top:4,w:15.2,h:21},
   3:{left:48.9,top:4,w:15.2,h:21}, 4:{left:32.2,top:4,w:15.2,h:21},
   5:{left:15.5,top:4,w:15.2,h:21},
-  6:{left:2.5,top:30,w:11,h:27}, 7:{left:2.5,top:61,w:11,h:27},
-  8:{left:86.5,top:30,w:11,h:27}
+  6:{left:2.5,top:30,w:11,h:18}, 7:{left:2.5,top:51,w:11,h:18},
+  8:{left:86.5,top:30,w:11,h:27}, 9:{left:2.5,top:72,w:11,h:24}
 };
 function guidePathSvg(hl){
   if(!hl) return '';
@@ -62,7 +62,7 @@ function renderRoom(){
   html += '<div class="plan-desk" style="left:35%;top:72%;width:30%;height:19%">'
     + '<span class="pd-t">مكتب شؤون الطلاب</span><span class="pd-s">استلام وتسليم الملفات</span></div>';
   html += guidePathSvg(hl);
-  for(let cab=1; cab<=8; cab++){
+  for(let cab=1; cab<=9; cab++){
     const p = PLAN_POS[cab], files = cabinetFiles(cab);
     const outN = files.filter(f=>statusOf(f)!=='in').length;
     const pct = cabinetFill(cab);
