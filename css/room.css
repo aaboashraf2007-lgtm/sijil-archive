@@ -67,11 +67,11 @@
   .shelf-heat{width:52px;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:5px}
   .shelf-heat i{display:block;height:100%;border-radius:99px}
   .shelf-body{flex:1;min-width:0}
-  .spines{display:flex;align-items:flex-end;gap:3px;min-height:64px;padding-top:22px;overflow-x:auto;scrollbar-width:none}
+  .spines{display:flex;align-items:flex-end;gap:2px;min-height:64px;padding-top:22px;overflow-x:auto;scrollbar-width:none}
   .spines::-webkit-scrollbar{display:none}
-  .spine{position:relative;flex:none;width:21px;height:56px;border-radius:4px 4px 2px 2px;min-height:0;
+  .spine{position:relative;flex:1 1 0;min-width:5px;width:auto;height:56px;border-radius:4px 4px 2px 2px;min-height:0;
     display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;
-    color:rgba(255,255,255,.95);font-size:9.5px;font-weight:700;transition:transform .15s}
+    color:rgba(255,255,255,.95);font-size:8px;overflow:hidden;font-weight:700;transition:transform .15s}
   .spine::before{content:"";position:absolute;top:7px;inset-inline:3px;height:9px;border-radius:2px;background:rgba(255,255,255,.38)}
   .spine:hover{transform:translateY(-4px)}
   .spine.out{background:transparent !important;border:1.8px dashed var(--line-2);color:var(--ink-3)}
