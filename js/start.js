@@ -13,6 +13,13 @@ document.getElementById('reportExcelBtn').innerHTML = icon('download')+'تنزي
 /* دوس على سِجِل يرجعك للقايمة الرئيسية */
 document.getElementById('brandHome').onclick = function(){ switchView('overview'); };
 
+document.getElementById('navBackBtn').innerHTML = icon('arrowR');
+document.getElementById('navFwdBtn').innerHTML = icon('arrowL');
+document.getElementById('navRefreshBtn').innerHTML = icon('refresh');
+document.getElementById('navBackBtn').onclick = navBack;
+document.getElementById('navFwdBtn').onclick = navForward;
+document.getElementById('navRefreshBtn').onclick = navRefresh;
+
 buildStudents();
 populateAddForm();
 switchView('overview');

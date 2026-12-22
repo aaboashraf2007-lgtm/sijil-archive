@@ -26,6 +26,9 @@ const ICONS = {
   cap:'<path d="M12 5L2.5 9.5 12 14l9.5-4.5L12 5z"/><path d="M6.5 11.5V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.5"/><path d="M21.5 9.5V15"/>',
   swap:'<path d="M4 8h13M13.5 4.5L17 8l-3.5 3.5"/><path d="M20 16H7M10.5 12.5L7 16l3.5 3.5"/>',
   clipboard:'<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5a3 3 0 0 1 6 0"/><path d="M9 12l2 2 4-4.5"/><path d="M9 17.5h6"/>',
+  arrowR:'<path d="M4 12h15M13.5 6L19.5 12l-6 6"/>',
+  arrowL:'<path d="M20 12H5M10.5 6L4.5 12l6 6"/>',
+  refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3.5V8h-4.5"/>',
   report:'<path d="M6 3.5h8L19 8v12.5H6z"/><path d="M13.5 3.5V8.5H19"/><path d="M9 16.5v-3M12 16.5v-5M15 16.5v-2"/>'
 };
 function icon(name, cls){ return '<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[name]||'')+'</svg>'; }

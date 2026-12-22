@@ -23,25 +23,25 @@ document.addEventListener('click', e=>{
   else if(action==='open-group'){
     state.selectedGroup = t.dataset.group;
     state.selectedFaculty = null; state.selectedCohort = null;
-    renderFaculties(); window.scrollTo({top:0});
+    renderFaculties(); window.scrollTo({top:0}); recordNav();
   }
   else if(action==='open-faculty'){
     state.selectedFaculty = t.dataset.fac;
     state.selectedCohort = null;
     const fac = facultyById(t.dataset.fac);
     if(fac) state.selectedGroup = fac.group;
-    renderFaculties(); window.scrollTo({top:0});
+    renderFaculties(); window.scrollTo({top:0}); recordNav();
   }
   else if(action==='open-cohort'){
     state.selectedCohort = t.dataset.cohort;
-    renderFaculties(); window.scrollTo({top:0});
+    renderFaculties(); window.scrollTo({top:0}); recordNav();
   }
   else if(action==='fac-back'){
     const level = t.dataset.level;
     if(level==='cohorts'){ state.selectedCohort = null; }
     else if(level==='programs'){ state.selectedFaculty = null; state.selectedCohort = null; }
     else { state.selectedGroup = null; state.selectedFaculty = null; state.selectedCohort = null; }
-    renderFaculties(); window.scrollTo({top:0});
+    renderFaculties(); window.scrollTo({top:0}); recordNav();
   }
   else if(action==='faculty-room'){
     const fac = facultyById(t.dataset.fac);
@@ -198,6 +198,10 @@ document.getElementById('bellBtn').addEventListener('click', ()=>{
   } else toast('مفيش ملفات متأخرة دلوقتي');
 });
 document.addEventListener('keydown', e=>{
+  if(e.altKey && e.key==='ArrowRight'){ e.preventDefault(); navBack(); }
+  if(e.altKey && e.key==='ArrowLeft'){ e.preventDefault(); navForward(); }
+  if((e.key==='F5' || ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='r'))
+     && document.body.classList.contains('logged-in')){ e.preventDefault(); navRefresh(); }
   if(e.key==='Escape'){ closeModals(); closeDrawer(); hideGlobalResults(); }
   if(e.key==='/' && document.body.classList.contains('logged-in') && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){
     e.preventDefault(); document.getElementById('globalSearch').focus();

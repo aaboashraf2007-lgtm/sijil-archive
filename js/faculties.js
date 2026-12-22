@@ -40,10 +40,6 @@ function crumbsHtml(group, fac, cohort){
   if(cohort) h += '<span>›</span><b>'+esc(YEAR_LABEL[cohort] || ('دفعة '+cohort))+'</b>';
   return h + '</nav>';
 }
-function backBtn(level, label){
-  return '<button class="btn btn-ghost btn-sm" data-action="fac-back" data-level="'+level+'">'
-    + icon('back') + label + '</button>';
-}
 
 function renderFaculties(){
   const grid = document.getElementById('facGrid');
@@ -77,7 +73,6 @@ function renderFaculties(){
         s.total, 'ملف في الأرشيف', s);
     }).join('');
     detail.innerHTML = crumbsHtml(group)
-      + '<div class="fac-nav">' + backBtn('faculties','رجوع للكليات') + '</div>'
       + '<p class="empty-note" style="text-align:center;padding:18px 0">'
       + 'اضغط أي قسم عشان تشوف دفعاته.</p>';
     return;
@@ -101,7 +96,7 @@ function renderFaculties(){
         s.total, 'ملف في الأرشيف', s);
     }).join('');
     detail.innerHTML = crumbsHtml(group, fac)
-      + '<div class="fac-nav">' + backBtn('programs','رجوع لأقسام الكلية')
+      + '<div class="fac-nav">'
       + '<span class="fac-nav-actions">'
       + '<button class="btn btn-gold btn-sm" data-action="faculty-room" data-fac="'+fac.id+'">'+icon('route')+'ورّيني أماكنها في الأوضة</button>'
       + '<button class="btn btn-ghost btn-sm" data-action="faculty-search" data-fac="'+fac.id+'">'+icon('search')+'دور جواها</button>'
@@ -120,7 +115,7 @@ function renderFaculties(){
   grid.className = 'fac-grid';
   grid.innerHTML = '';
   detail.innerHTML = crumbsHtml(group, fac, cohort)
-    + '<div class="fac-nav">' + backBtn('cohorts','رجوع للدفعات')
+    + '<div class="fac-nav">'
     + '<span class="fac-nav-actions">'
     + '<button class="btn btn-gold btn-sm" data-action="faculty-room" data-fac="'+fac.id+'">'+icon('route')+'ورّيني أماكنها في الأوضة</button>'
     + '<button class="btn btn-ghost btn-sm" data-action="faculty-search" data-fac="'+fac.id+'">'+icon('search')+'دور جواها</button>'

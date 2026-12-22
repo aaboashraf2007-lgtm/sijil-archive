@@ -50,7 +50,7 @@ function renderRoom(){
       + s.total+' ملف: '+s.inN+' على الرف، '+s.outN+' مسحوب'
       + (s.lateN ? '، و'+s.lateN+' متأخر' : '')
       + '. اضغط الدولاب المنوّر عشان تشوف ملفات القسم على الرفوف بإطار ذهبي.</div></div>'
-      + '<span class="gb-actions"><button class="btn btn-primary btn-sm" data-action="nav" data-view="faculties">رجوع للكليات والبرامج</button>'
+      + '<span class="gb-actions">'
       + '<button class="icon-btn" data-action="clear-highlight" aria-label="إلغاء التحديد">'+icon('x','sm')+'</button></span>';
   } else { banner.className = 'guide-banner'; banner.innerHTML=''; }
 
