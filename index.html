@@ -11,16 +11,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/base.css?v=20261222g">
-  <link rel="stylesheet" href="css/layout.css?v=20261222g">
-  <link rel="stylesheet" href="css/cards.css?v=20261222g">
-  <link rel="stylesheet" href="css/room.css?v=20261222g">
-  <link rel="stylesheet" href="css/forms.css?v=20261222g">
-  <link rel="stylesheet" href="css/popups.css?v=20261222g">
-  <link rel="stylesheet" href="css/mobile.css?v=20261222g">
-  <link rel="stylesheet" href="css/login.css?v=20261222g">
-  <link rel="stylesheet" href="css/photo.css?v=20261222g">
-  <link rel="stylesheet" href="css/theme.css?v=20261222g">
+  <link rel="stylesheet" href="css/base.css?v=20261222h">
+  <link rel="stylesheet" href="css/layout.css?v=20261222h">
+  <link rel="stylesheet" href="css/cards.css?v=20261222h">
+  <link rel="stylesheet" href="css/room.css?v=20261222h">
+  <link rel="stylesheet" href="css/forms.css?v=20261222h">
+  <link rel="stylesheet" href="css/popups.css?v=20261222h">
+  <link rel="stylesheet" href="css/mobile.css?v=20261222h">
+  <link rel="stylesheet" href="css/login.css?v=20261222h">
+  <link rel="stylesheet" href="css/photo.css?v=20261222h">
+  <link rel="stylesheet" href="css/theme.css?v=20261222h">
 </head>
 <body>
 
@@ -72,7 +72,7 @@
       <div class="global-search">
         <div class="gs-field">
           <span id="gsIcon"></span>
-          <input id="globalSearch" type="text" placeholder="ابحث بالاسم أو الرقم القومي أو رقم الجلوس…" autocomplete="off" aria-label="بحث عام عن ملف طالب">
+          <input id="globalSearch" type="text" placeholder="ابحث بالاسم أو كود الطالب أو الرقم القومي…" autocomplete="off" aria-label="بحث عام عن ملف طالب">
           <span class="kbd">/</span>
         </div>
         <div class="gs-results" id="gsResults"></div>
@@ -134,7 +134,7 @@
         <div class="view-head">
           <div>
             <h2>فين مكانه؟</h2>
-            <p class="vh-sub">دور على ملف بالاسم أو الرقم القومي أو رقم الجلوس، واضغطه عشان تعرف مكانه بالظبط وسجل حركته.</p>
+            <p class="vh-sub">دور على ملف بالاسم أو كود الطالب أو الرقم القومي، واضغطه عشان تعرف مكانه بالظبط وسجل حركته.</p>
           </div>
         </div>
         <div class="search-hint" id="searchHint" role="status"></div>
@@ -203,13 +203,14 @@
                   <span class="err">من فضلك أدخل اسم الطالب.</span>
                 </div>
                 <div class="field" id="f-nid">
-                  <label for="inNid">الرقم القومي <span class="req">*</span></label>
-                  <input type="tel" id="inNid" class="ltr" style="text-align:left" placeholder="14 رقمًا" maxlength="14" inputmode="numeric" autocomplete="off">
+                  <label for="inNid">الرقم القومي</label>
+                  <input type="tel" id="inNid" class="ltr" style="text-align:left" placeholder="14 رقمًا (لو موجود)" maxlength="14" inputmode="numeric" autocomplete="off">
                   <span class="err" id="nidErr">الرقم القومي يجب أن يكون 14 رقمًا.</span>
                 </div>
-                <div class="field">
-                  <label for="inSeat">رقم الجلوس</label>
-                  <input type="tel" id="inSeat" class="ltr" style="text-align:left" placeholder="مثال: 2314" inputmode="numeric" autocomplete="off">
+                <div class="field" id="f-seat">
+                  <label for="inSeat">كود الطالب</label>
+                  <input type="text" id="inSeat" class="ltr" style="text-align:left" placeholder="مثال: 2314 (لو موجود)" autocomplete="off">
+                  <span class="err" id="seatErr">كود الطالب ده مسجل لطالب تاني.</span>
                 </div>
                 <div class="field">
                   <label for="inFaculty">الكلية والبرنامج <span class="req">*</span></label>
@@ -256,7 +257,7 @@
             <details class="csv">
               <summary id="csvSummary"></summary>
               <p style="color:var(--ink-2);font-size:14px;margin-top:10px">
-                بدل إدخال ملف ملف: حمّل قالب CSV، املأه ببيانات الطلاب (الاسم، الرقم القومي، رقم الجلوس، البرنامج، الدفعة)،
+                بدل إدخال ملف ملف: حمّل قالب CSV، املأه ببيانات الطلاب (الاسم، الرقم القومي، كود الطالب، البرنامج، الدفعة)،
                 ثم ارفعه وسيتم تسجيل الملفات وتوزيعها على الدواليب تلقائيًا، مع تخطي أي رقم قومي مكرر.
               </p>
               <div class="csv-actions">
@@ -417,29 +418,29 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
-  <script src="js/icons.js?v=20261222g"></script>
-  <script src="js/data.js?v=20261222g"></script>
-  <script src="js/helpers.js?v=20261222g"></script>
-  <script src="js/photo.js?v=20261222g"></script>
-  <script src="js/demo-data.js?v=20261222g"></script>
-  <script src="js/files.js?v=20261222g"></script>
-  <script src="js/nav.js?v=20261222g"></script>
-  <script src="js/overview.js?v=20261222g"></script>
-  <script src="js/faculties.js?v=20261222g"></script>
-  <script src="js/search.js?v=20261222g"></script>
-  <script src="js/room.js?v=20261222g"></script>
-  <script src="js/cabinet.js?v=20261222g"></script>
-  <script src="js/qr.js?v=20261222g"></script>
-  <script src="js/file-card.js?v=20261222g"></script>
-  <script src="js/actions.js?v=20261222g"></script>
-  <script src="js/report.js?v=20261222g"></script>
-  <script src="js/excel-data.js?v=20261222g"></script>
-  <script src="js/excel-file.js?v=20261222g"></script>
-  <script src="js/log.js?v=20261222g"></script>
-  <script src="js/add-file.js?v=20261222g"></script>
-  <script src="js/events.js?v=20261222g"></script>
-  <script src="js/events2.js?v=20261222g"></script>
-  <script src="js/login.js?v=20261222g"></script>
-  <script src="js/start.js?v=20261222g"></script>
+  <script src="js/icons.js?v=20261222h"></script>
+  <script src="js/data.js?v=20261222h"></script>
+  <script src="js/helpers.js?v=20261222h"></script>
+  <script src="js/photo.js?v=20261222h"></script>
+  <script src="js/demo-data.js?v=20261222h"></script>
+  <script src="js/files.js?v=20261222h"></script>
+  <script src="js/nav.js?v=20261222h"></script>
+  <script src="js/overview.js?v=20261222h"></script>
+  <script src="js/faculties.js?v=20261222h"></script>
+  <script src="js/search.js?v=20261222h"></script>
+  <script src="js/room.js?v=20261222h"></script>
+  <script src="js/cabinet.js?v=20261222h"></script>
+  <script src="js/qr.js?v=20261222h"></script>
+  <script src="js/file-card.js?v=20261222h"></script>
+  <script src="js/actions.js?v=20261222h"></script>
+  <script src="js/report.js?v=20261222h"></script>
+  <script src="js/excel-data.js?v=20261222h"></script>
+  <script src="js/excel-file.js?v=20261222h"></script>
+  <script src="js/log.js?v=20261222h"></script>
+  <script src="js/add-file.js?v=20261222h"></script>
+  <script src="js/events.js?v=20261222h"></script>
+  <script src="js/events2.js?v=20261222h"></script>
+  <script src="js/login.js?v=20261222h"></script>
+  <script src="js/start.js?v=20261222h"></script>
 </body>
 </html>

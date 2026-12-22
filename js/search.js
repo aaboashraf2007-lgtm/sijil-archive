@@ -1,17 +1,24 @@
 "use strict";
-/* البحث عن ملف */
+/* البحث عن ملف: بالاسم أو كود الطالب أو الرقم القومي، كل واحد لوحده
+   ومن غير ما يرتبط بكلية أو دفعة معينة */
 function searchFiles(query){
-  const q = normalizeAr(query == null ? state.query : query);
-  const qd = q.replace(/\D/g,'');
+  const q = normalizeAr(query == null ? state.query : query).replace(/\s+/g,' ').trim();
+  const qd = q.replace(/\D/g,'');                 /* أرقام بس، للرقم القومي */
+  const qc = q.replace(/[\s-]/g,'');              /* كود الطالب من غير مسافات أو شرط */
+  const words = q.split(' ').filter(Boolean);
   let list = state.files.map(f=>{
     let score = 9, matched = !q;
     if(q){
-      const nameN = normalizeAr(f.name);
-      if(qd && f.nid===qd){ matched=true; score=0; }
-      else if(qd && f.seat===qd){ matched=true; score=1; }
+      const nameN = normalizeAr(f.name).replace(/\s+/g,' ');
+      const nid = String(f.nid||'').replace(/\D/g,'');
+      const code = normalizeAr(f.seat).replace(/[\s-]/g,'');
+      if(qd && nid && nid===qd){ matched=true; score=0; }
+      else if(qc && code && code!=='—' && code===qc){ matched=true; score=1; }
       else if(nameN.startsWith(q)){ matched=true; score=2; }
       else if(nameN.includes(q)){ matched=true; score=3; }
-      else if(qd && (f.nid.includes(qd) || f.seat.includes(qd))){ matched=true; score=4; }
+      else if(words.length>1 && words.every(w=>nameN.includes(w))){ matched=true; score=3; }
+      else if(qd && nid && nid.includes(qd)){ matched=true; score=4; }
+      else if(qc && code && code!=='—' && code.includes(qc)){ matched=true; score=4; }
       else if(locCode(f).toLowerCase().includes(q)){ matched=true; score=5; }
     }
     return {f, matched, score};
@@ -24,7 +31,7 @@ function fileRowHtml(f){
   return '<button class="t-row" data-action="open-file" data-id="'+f.id+'">'
     + '<span class="t-student">'+studentPhoto(f,42)
     + '<span style="min-width:0"><span class="t-name" style="display:block">'+esc(f.name)+'</span>'
-    + '<span class="t-sub">رقم جلوس <span class="ltr">'+esc(f.seat)+'</span>'
+    + '<span class="t-sub">كود الطالب <span class="ltr">'+esc(f.seat)+'</span>'
     + (!f.closed && missingDocs(f).length ? ' • <span style="color:var(--red);font-weight:600">ورقه ناقص ('+missingDocs(f).length+')</span>' : '')
     + '</span></span></span>'
     + '<span class="t-cell t-meta"><b>'+esc(fac.name)+'</b><br>'+YEAR_LABEL[f.year]+'</span>'
@@ -35,7 +42,9 @@ function fileRowHtml(f){
 function renderResults(){
   let list = searchFiles();
   const flt = state.filters;
-  list = list.filter(f=>
+  /* لو كاتب بحث، بندور في الكل: الاسم أو الكود أو الرقم القومي لوحده
+     يكفي، والفلاتر بتشتغل بس وانت بتتصفح من غير بحث */
+  if(!state.query.trim()) list = list.filter(f=>
     (flt.faculty==='all' || f.faculty===flt.faculty) &&
     (flt.year==='all' || String(f.year)===flt.year) &&
     (flt.status==='all' || statusOf(f)===flt.status ||
@@ -80,7 +89,7 @@ function renderGlobalResults(){
           + '<span class="badge st-'+st+'">'+STATUS_LABEL[st]+'</span></button>';
       }).join('')
       + '<button class="gs-item" data-action="goto-search" style="justify-content:center;font-weight:600;color:var(--gold)">شوف كل النتائج</button>'
-    : '<div class="gs-empty">ملقيناش ملف بالبيانات دي. جرّب اسم تاني أو الرقم القومي.</div>';
+    : '<div class="gs-empty">ملقيناش ملف بالبيانات دي. جرّب الاسم أو كود الطالب أو الرقم القومي.</div>';
   box.classList.add('show');
 }
 function hideGlobalResults(){ document.getElementById('gsResults').classList.remove('show'); }

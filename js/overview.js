@@ -62,7 +62,7 @@ function renderOverview(){
   const missingN = filesWithMissing().length;
   const tasks = [
     {task:'intake', ic:'plus', t:'استلم ملف طالب جديد', s:'راجع ورقه، وهنقترح مكانه وملصق QR.'},
-    {task:'find', ic:'search', t:'فين مكانه؟', s:'دور على ملف بالاسم أو الرقم القومي، وهنقولك مكانه بالظبط.'},
+    {task:'find', ic:'search', t:'فين مكانه؟', s:'دور على ملف بالاسم أو كود الطالب أو الرقم القومي، وهنقولك مكانه بالظبط.'},
     {task:'handout', ic:'out', t:'سلّم ملف لموظف', s:'سجّل مين خده وميعاد رجوعه.'},
     {task:'receive', ic:'back', t:'استلم ملف راجع', s:'رجّعه مكانه على الرف واقفل السحب.'},
     {task:'late', ic:'alert', t:'تابع المتأخرات', s:lateN ? lateN+' ملف متأخر ولازم يرجع.' : 'مفيش متأخرات دلوقتي.'},

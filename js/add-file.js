@@ -79,7 +79,9 @@ function importCsv(text){
     const cols = parseCsvLine(line);
     const name = cols[0], nid = String(cols[1]||'').replace(/\D/g,''), seat = cols[2];
     const facultyName = cols[3], yearRaw = cols[4];
-    if(!name || (nid && nid.length!==14) || (nid && state.files.some(f=>f.nid===nid))){ skipped++; return; }
+    const code = String(seat||'').trim();
+    if(!name || (nid && nid.length!==14) || (nid && state.files.some(f=>f.nid===nid))
+       || (code && state.files.some(f=>String(f.seat).toLowerCase()===code.toLowerCase()))){ skipped++; return; }
     const fac = facultyName && FACULTIES.find(f=> normalizeAr(facultyName).includes(normalizeAr(f.name))
                                 || normalizeAr(f.name).includes(normalizeAr(facultyName)));
     if(!fac){ skipped++; return; }
@@ -90,7 +92,7 @@ function importCsv(text){
       year = y.includes('ثاني')?2 : y.includes('ثالث')?3 : y.includes('رابع')?4 : 1;
     }
     const docs = {}; DOCS.forEach(d=>{ docs[d.id] = true; });
-    addFileRecord({name, nid:nid||'—', seat:String(seat||'').replace(/\D/g,'')||'—', faculty:fac.id, year, docs});
+    addFileRecord({name, nid:nid||'—', seat:code||'—', faculty:fac.id, year, docs});
     added++;
   });
   return {added, skipped};

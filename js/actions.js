@@ -24,7 +24,7 @@ function openLabel(id){
   document.getElementById('labelCard').innerHTML =
     '<div class="lc-uni">جامعة دمنهور الأهلية — شؤون الطلاب • أرشيف الملفات</div>'
     + '<div class="lc-name">'+esc(f.name)+'</div>'
-    + '<div class="lc-sub">'+esc(fac.name)+' • '+YEAR_LABEL[f.year]+' • رقم جلوس <span class="ltr">'+esc(f.seat)+'</span></div>'
+    + '<div class="lc-sub">'+esc(fac.name)+' • '+YEAR_LABEL[f.year]+' • كود الطالب <span class="ltr">'+esc(f.seat)+'</span></div>'
     + '<canvas id="labelQr" width="300" height="300"></canvas>'
     + '<div class="lc-loc">'+locText(f)+'</div>'
     + '<div class="lc-code mono ltr">'+locCode(f)+'</div>';

@@ -94,17 +94,25 @@ document.getElementById('addForm').addEventListener('submit', e=>{
   let ok = true;
   document.getElementById('f-name').classList.toggle('invalid', !name);
   if(!name) ok=false;
+  /* الرقم القومي وكود الطالب اختياريين، بس لو اتكتبوا لازم يكونوا صح ومش مكررين */
   const nidField = document.getElementById('f-nid'), nidErr = document.getElementById('nidErr');
-  if(nid.length!==14){
+  if(nid && nid.length!==14){
     nidField.classList.add('invalid');
     nidErr.textContent='الرقم القومي لازم يكون 14 رقم. راجعه وكتبه تاني.';
     ok=false;
-  } else if(state.files.some(f=>f.nid===nid)){
+  } else if(nid && state.files.some(f=>f.nid===nid)){
     const dup = state.files.find(f=>f.nid===nid);
     nidField.classList.add('invalid');
     nidErr.textContent='الطالب ده مسجل عندنا قبل كده باسم '+dup.name+'، وملفه في '+locText(dup)+'.';
     ok=false;
   } else nidField.classList.remove('invalid');
+  const seatField = document.getElementById('f-seat'), seatErr = document.getElementById('seatErr');
+  const dupSeat = seat && state.files.find(f=>String(f.seat).toLowerCase()===seat.toLowerCase());
+  if(dupSeat){
+    seatField.classList.add('invalid');
+    seatErr.textContent='كود الطالب ده مسجل باسم '+dupSeat.name+'، وملفه في '+locText(dupSeat)+'.';
+    ok=false;
+  } else seatField.classList.remove('invalid');
   if(!ok) return;
   const chosenCab = +document.getElementById('inCabinet').value;
   const chosenShelf = +document.getElementById('inShelf').value;
@@ -112,7 +120,7 @@ document.getElementById('addForm').addEventListener('submit', e=>{
     toast('الرف ده مليان، اختار رف أو دولاب تاني'); return;
   }
   const f = addFileRecord({
-    name, nid, seat: seat||'—',
+    name, nid: nid||'—', seat: seat||'—',
     faculty: document.getElementById('inFaculty').value,
     year: +document.getElementById('inYear').value,
     cabinet: +document.getElementById('inCabinet').value,
@@ -135,7 +143,7 @@ document.getElementById('addForm').addEventListener('submit', e=>{
 });
 
 document.getElementById('csvTemplateBtn').addEventListener('click', ()=>{
-  const csv = 'الاسم,الرقم القومي,رقم الجلوس,الكلية,الفرقة\n'
+  const csv = 'الاسم,الرقم القومي,كود الطالب,الكلية,الفرقة\n'
     + 'مثال: طالب أول,30501011800001,2401,حوسبة وصناعة البرمجيات,2025\n'
     + 'مثال: طالبة ثانية,30602021800002,2402,علوم التمريض,2025\n';
   const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8'});
