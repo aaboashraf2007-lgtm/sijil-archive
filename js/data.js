@@ -1,11 +1,13 @@
 "use strict";
 /* كليات وبرامج الجامعة والدواليب والموظفين */
-/* الكليات الشغالة بس، وبرامج كل كلية */
+/* كليات الجامعة وبرامج كل كلية */
 const FACULTY_GROUPS = [
   {id:'vet',       name:'الطب البيطري', color:'#B54708'},
   {id:'nursing',   name:'التمريض', color:'#0E7490'},
   {id:'computers', name:'الحاسبات والمعلومات والذكاء الاصطناعي', color:'#175CD3'},
-  {id:'business',  name:'الأعمال', color:'#363F72'}
+  {id:'business',  name:'الأعمال', color:'#363F72'},
+  {id:'pharmacy',  name:'الصيدلة', color:'#027A48'},
+  {id:'science',   name:'العلوم', color:'#6941C6'}
 ];
 const FACULTIES = [
   {id:'vet',     name:'الطب البيطري', parent:'الطب البيطري', group:'vet', color:'#B54708', cabinets:[1]},
@@ -14,16 +16,21 @@ const FACULTIES = [
   {id:'ai',      name:'الذكاء الاصطناعي والروبوتات', parent:'الحاسبات والمعلومات والذكاء الاصطناعي', group:'computers', color:'#6941C6', cabinets:[4]},
   {id:'cyber',   name:'الأمن السيبراني والأدلة الجنائية', parent:'الحاسبات والمعلومات والذكاء الاصطناعي', group:'computers', color:'#175CD3', cabinets:[5]},
   {id:'acct',    name:'المحاسبة والتمويل', parent:'الأعمال', group:'business', color:'#DC6803', cabinets:[6]},
-  {id:'bis',     name:'نظم معلومات الأعمال', parent:'الأعمال', group:'business', color:'#363F72', cabinets:[7]}
+  {id:'bis',     name:'نظم معلومات الأعمال', parent:'الأعمال', group:'business', color:'#363F72', cabinets:[7]},
+  /* الصيدلة والعلوم فتحوا السنة دي، أول دفعة 2026 ولسه مفيش أسماء */
+  {id:'pharm',   name:'فارم دي صيدلة إكلينيكية', parent:'الصيدلة', group:'pharmacy', color:'#027A48', cabinets:[8], cohorts:['2026']},
+  {id:'labs',    name:'التحاليل البيولوجية والكيميائية التطبيقية', parent:'العلوم', group:'science', color:'#6941C6', cabinets:[9], cohorts:['2026']}
 ];
-const GRAD_CABINET = 8;
+const GRAD_CABINET = 10;
 const CABINETS = {
   1:'الطب البيطري', 2:'علوم التمريض',
   3:'حوسبة وصناعة البرمجيات', 4:'الذكاء الاصطناعي والروبوتات',
   5:'الأمن السيبراني والأدلة الجنائية',
-  6:'المحاسبة والتمويل', 7:'نظم معلومات الأعمال', 8:'ملفات الخريجين'
+  6:'المحاسبة والتمويل', 7:'نظم معلومات الأعمال',
+  8:'فارم دي صيدلة إكلينيكية', 9:'التحاليل البيولوجية والكيميائية التطبيقية',
+  10:'ملفات الخريجين'
 };
-const CABINET_LIST = [1,2,3,4,5,6,7,8];
+const CABINET_LIST = [1,2,3,4,5,6,7,8,9,10];
 const COHORTS = ['2025','2026'];
 const SHELF_SLOTS = 35;            /* مواضع ظاهرة على كل رف */
 const CAB_CAPACITY = SHELF_SLOTS * 4;

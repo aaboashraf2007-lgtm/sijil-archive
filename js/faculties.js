@@ -83,8 +83,8 @@ function renderFaculties(){
     return;
   }
 
-  /* دفعات البرنامج: اللي في البيانات + 2025 و2026 */
-  const years = COHORTS.slice();
+  /* دفعات البرنامج: دفعاته هو، أو 2025 و2026 للبرامج القديمة */
+  const years = (fac.cohorts || COHORTS).slice();
   facultyFiles(fac.id).forEach(f=>{
     if(!years.includes(String(f.year))) years.push(String(f.year));
   });
