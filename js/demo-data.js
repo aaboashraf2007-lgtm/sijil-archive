@@ -1,5 +1,5 @@
 "use strict";
-/* أسماء طلبة دفعة 2025 المقبولين، من غير أرقام قومية */
+/* أسماء الطلبة المقبولين، من غير أرقام قومية */
 const state = {
   files:[], view:'overview', query:'',
   filters:{faculty:'all', year:'all', status:'all'},
@@ -492,7 +492,7 @@ function addNames(names, faculty, seatStart){
       faculty, year:'2025', status:'in', holder:null, withdrawnAt:null,
       dueAt:null, reason:null, docs, depositedAt:new Date('2025-10-07'),
       history:[{type:'deposit', at:new Date('2025-10-07'), by:'شؤون الطلاب',
-        note:'اتسجل في الأرشيف — دفعة 2025'}] });
+        note:'اتسجل في الأرشيف'}] });
   });
 }
 

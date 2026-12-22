@@ -37,7 +37,7 @@ function crumbsHtml(group, fac, cohort){
     + '<button data-action="fac-back" data-level="faculties">الكليات</button>';
   if(group) h += '<span>›</span><button data-action="fac-back" data-level="programs">كلية '+esc(group.name)+'</button>';
   if(fac) h += '<span>›</span><button data-action="fac-back" data-level="cohorts">'+esc(fac.name)+'</button>';
-  if(cohort) h += '<span>›</span><b>دفعة '+esc(cohort)+'</b>';
+  if(cohort) h += '<span>›</span><b>'+esc(YEAR_LABEL[cohort] || ('دفعة '+cohort))+'</b>';
   return h + '</nav>';
 }
 function backBtn(level, label){
