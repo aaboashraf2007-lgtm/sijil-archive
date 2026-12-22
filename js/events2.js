@@ -1,0 +1,151 @@
+"use strict";
+/* البحث والخانات */
+const globalSearch = document.getElementById('globalSearch');
+globalSearch.addEventListener('input', ()=>{
+  state.query = globalSearch.value;
+  state.showAllResults = false;
+  renderGlobalResults();
+  if(state.view==='search') renderResults();
+});
+globalSearch.addEventListener('focus', renderGlobalResults);
+globalSearch.addEventListener('keydown', e=>{
+  if(e.key==='Enter'){ hideGlobalResults(); switchView('search'); }
+});
+document.getElementById('facultyFilter').addEventListener('change', e=>{
+  state.filters.faculty = e.target.value; state.showAllResults = false; renderResults();
+});
+document.getElementById('yearFilter').addEventListener('change', e=>{
+  state.filters.year = e.target.value; state.showAllResults = false; renderResults();
+});
+
+document.getElementById('withdrawForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const f = fileById(modalFileId); if(!f) return;
+  f.status='out';
+  f.holder = document.getElementById('wdEmployee').value;
+  f.reason = document.getElementById('wdReason').value;
+  f.withdrawnAt = new Date();
+  const dueVal = document.getElementById('wdDue').value;
+  f.dueAt = dueVal ? new Date(dueVal+'T12:00:00') : new Date(Date.now()+7*DAY);
+  f.history.unshift({type:'withdraw', at:new Date(), by:f.holder, note:f.reason, dueAt:f.dueAt, loc:locText(f)});
+  closeModals(); refreshAll(); openFile(f.id);
+  toast('اتسلّم ملف '+f.name.split(/\s+/).slice(0,2).join(' ')+' إلى '+f.holder
+    +'، والمفروض يرجع '+fmtDate(f.dueAt)+' — ومكانه محفوظ في '+locText(f));
+});
+document.getElementById('rtConfirm').addEventListener('click', ()=>{
+  const f = fileById(modalFileId); if(!f) return;
+  const holder = f.holder;
+  f.status='in'; f.holder=null; f.withdrawnAt=null; f.dueAt=null; f.reason=null;
+  f.history.unshift({type:'return', at:new Date(), by:holder||EMPLOYEES[0], note:'رجع إلى مكانه في '+locText(f), loc:locText(f)});
+  closeModals(); refreshAll(); openFile(f.id);
+  toast('رجع الملف مكانه في '+locText(f));
+});
+document.getElementById('trCabinet').addEventListener('change', syncTransferNote);
+document.getElementById('trShelf').addEventListener('change', syncTransferNote);
+document.getElementById('transferForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const f = fileById(modalFileId); if(!f) return;
+  const from = locText(f);
+  f.cabinet = +document.getElementById('trCabinet').value;
+  f.shelf = +document.getElementById('trShelf').value;
+  f.pos = nextPos(f.cabinet, f.shelf);
+  f.history.unshift({type:'transfer', at:new Date(), by:EMPLOYEES[0],
+    note:'اتنقل من '+from+' إلى '+locText(f), loc:locText(f)});
+  closeModals(); refreshAll(); openFile(f.id);
+  toast('اتنقل ملف '+f.name.split(/\s+/).slice(0,2).join(' ')+' إلى '+locText(f)+' — حدّث الملصق لو لازق عليه المكان القديم');
+});
+document.getElementById('closeForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const f = fileById(modalFileId); if(!f) return;
+  f.closed = true;
+  f.closeReason = document.getElementById('clReason').value;
+  f.status = 'in'; f.holder = null; f.withdrawnAt = null; f.dueAt = null; f.reason = null;
+  f.history.unshift({type:'close', at:new Date(), by:EMPLOYEES[0], note:f.closeReason, loc:locText(f)});
+  closeModals(); refreshAll(); openFile(f.id);
+  toast('اتقفل ملف '+f.name.split(/\s+/).slice(0,2).join(' ')+' ('+f.closeReason+') واتشال من الرف');
+});
+document.getElementById('reportCopyBtn').addEventListener('click', ()=>{
+  const txt = reportText();
+  if(navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(txt).then(()=>toast('اتنسخ تقرير آخر اليوم، الصقه في أي مكان')).catch(()=>toast(txt));
+  else toast(txt);
+});
+document.getElementById('reportExcelBtn').addEventListener('click', downloadReportExcel);
+
+document.getElementById('inFaculty').addEventListener('change', ()=> syncSuggestion(true));
+document.getElementById('inCabinet').addEventListener('change', ()=> syncSuggestion(false));
+document.getElementById('inShelf').addEventListener('change', ()=> syncSuggestion(false));
+document.getElementById('inNid').addEventListener('input', e=>{
+  e.target.value = e.target.value.replace(/\D/g,'').slice(0,14);
+});
+document.getElementById('addForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = document.getElementById('inName').value.trim();
+  const nid = document.getElementById('inNid').value.trim();
+  const seat = document.getElementById('inSeat').value.trim();
+  let ok = true;
+  document.getElementById('f-name').classList.toggle('invalid', !name);
+  if(!name) ok=false;
+  const nidField = document.getElementById('f-nid'), nidErr = document.getElementById('nidErr');
+  if(nid.length!==14){
+    nidField.classList.add('invalid');
+    nidErr.textContent='الرقم القومي لازم يكون 14 رقم. راجعه وكتبه تاني.';
+    ok=false;
+  } else if(state.files.some(f=>f.nid===nid)){
+    const dup = state.files.find(f=>f.nid===nid);
+    nidField.classList.add('invalid');
+    nidErr.textContent='الطالب ده مسجل عندنا قبل كده باسم '+dup.name+'، وملفه في '+locText(dup)+'.';
+    ok=false;
+  } else nidField.classList.remove('invalid');
+  if(!ok) return;
+  const f = addFileRecord({
+    name, nid, seat: seat||'—',
+    faculty: document.getElementById('inFaculty').value,
+    year: +document.getElementById('inYear').value,
+    cabinet: +document.getElementById('inCabinet').value,
+    shelf: +document.getElementById('inShelf').value,
+    docs: Object.assign({}, state.addDocs)
+  });
+  document.getElementById('inName').value='';
+  document.getElementById('inNid').value='';
+  document.getElementById('inSeat').value='';
+  state.addDocs = {};
+  renderDocChips();
+  syncSuggestion(true);
+  refreshAll();
+  const miss = missingDocs(f);
+  toast('اتستلم ملف '+name.split(/\s+/).slice(0,2).join(' ')+' واتحط في '+locText(f)
+    + (miss.length ? ' — ولسه ناقصه '+miss.map(d=>d.label).join('، ') : ' — وورقه كامل')
+    + '. اطبع ملصق QR من بطاقته.');
+  openFile(f.id);
+});
+
+document.getElementById('csvTemplateBtn').addEventListener('click', ()=>{
+  const csv = 'الاسم,الرقم القومي,رقم الجلوس,الكلية,الفرقة\n'
+    + 'مثال: طالب تجريبي أول,30501011800001,2401,طب الأسنان,1\n'
+    + 'مثال: طالبة تجريبية ثانية,30602021800002,2402,الحاسبات والمعلومات,2\n';
+  const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'sijil-template.csv';
+  a.click();
+  setTimeout(()=> URL.revokeObjectURL(a.href), 2000);
+  toast('نزّلنا لك قالب الملف');
+});
+document.getElementById('csvFile').addEventListener('change', e=>{
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const r = importCsv(String(reader.result||''));
+    const el = document.getElementById('importResult');
+    el.className = 'import-result show';
+    el.style.color = r.added ? 'var(--green)' : 'var(--red)';
+    el.textContent = r.added
+      ? 'تمام، ضفنا '+r.added+' ملف ووزعناهم على الدواليب'
+        + (r.skipped ? '، وسيبنا '+r.skipped+' سطر عشان الرقم القومي مكرر أو ناقص.' : '.')
+      : 'مضفناش أي ملف. اتأكد إن الملف بنفس ترتيب القالب، وإن كل رقم قومي 14 رقم ومش مكرر.';
+    refreshAll(); syncSuggestion(true);
+    e.target.value='';
+  };
+  reader.readAsText(file);
+});
