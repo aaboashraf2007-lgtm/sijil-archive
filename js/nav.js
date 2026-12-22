@@ -25,39 +25,72 @@ function renderNav(){
   document.getElementById('bellBtn').innerHTML = icon('bell')
     + (late ? '<span class="bell-dot">'+late+'</span>' : '');
 }
-/* أزرار رجوع وتقديم وتحديث زي المتصفح */
-let navStack = [], navPos = -1;
+/* التنقل مع أسهم المتصفح نفسه: كل شاشة ليها مكان في تاريخ كروم */
 function navSnapshot(){
-  return {view:state.view, group:state.selectedGroup, fac:state.selectedFaculty,
+  return {sijil:1, view:state.view, group:state.selectedGroup, fac:state.selectedFaculty,
     cohort:state.selectedCohort, cab:state.selectedCabinet, shelf:state.selectedShelf};
 }
-function sameSnap(a,b){ return a && b && JSON.stringify(a)===JSON.stringify(b); }
-function updateNavBtns(){
-  const b=document.getElementById('navBackBtn'), f=document.getElementById('navFwdBtn');
-  if(b) b.disabled = navPos<=0;
-  if(f) f.disabled = navPos>=navStack.length-1;
+function sameSnap(a,b){
+  return !!(a && b && a.view===b.view && a.group===b.group && a.fac===b.fac
+    && String(a.cohort||'')===String(b.cohort||'')
+    && String(a.cab||'')===String(b.cab||'') && String(a.shelf||'')===String(b.shelf||''));
 }
-function recordNav(){
-  const snap = navSnapshot();
-  if(sameSnap(snap, navStack[navPos])){ updateNavBtns(); return; }
-  navStack = navStack.slice(0, navPos+1);
-  navStack.push(snap); navPos++;
-  if(navStack.length>60){ navStack.shift(); navPos--; }
-  updateNavBtns();
+function snapHash(snap){
+  let h = '#/' + snap.view;
+  if(snap.view==='faculties'){
+    if(snap.group) h += '/' + encodeURIComponent(snap.group);
+    if(snap.fac) h += '/' + encodeURIComponent(snap.fac);
+    if(snap.cohort) h += '/' + encodeURIComponent(snap.cohort);
+  }
+  if(snap.view==='room' && snap.cab){
+    h += '/' + snap.cab;
+    if(snap.shelf) h += '/' + snap.shelf;
+  }
+  return h;
+}
+function parseHash(){
+  const parts = (location.hash || '').replace(/^#\/?/, '').split('/').filter(Boolean)
+    .map(x=>{ try{ return decodeURIComponent(x); }catch(e){ return x; } });
+  const views = NAV.map(n=>n.id);
+  const snap = {sijil:1, view:views.includes(parts[0]) ? parts[0] : 'overview',
+    group:null, fac:null, cohort:null, cab:null, shelf:null};
+  if(snap.view==='faculties'){
+    snap.group = parts[1] || null; snap.fac = parts[2] || null; snap.cohort = parts[3] || null;
+  }
+  if(snap.view==='room'){
+    snap.cab = parts[1] ? +parts[1] : null; snap.shelf = parts[2] ? +parts[2] : null;
+  }
+  return snap;
+}
+function recordNav(replace){
+  const snap = navSnapshot(), hash = snapHash(snap);
+  if(!replace && sameSnap(snap, history.state) && location.hash===hash) return;
+  try{
+    if(replace) history.replaceState(snap, '', hash);
+    else history.pushState(snap, '', hash);
+  }catch(e){ if(location.hash!==hash) location.hash = hash; }
 }
 function applyNav(snap){
-  state.selectedGroup=snap.group; state.selectedFaculty=snap.fac;
-  state.selectedCohort=snap.cohort; state.selectedCabinet=snap.cab; state.selectedShelf=snap.shelf;
-  switchView(snap.view, true);
-  updateNavBtns();
+  if(!snap) snap = parseHash();
+  state.selectedGroup = snap.group || null;
+  state.selectedFaculty = snap.fac || null;
+  state.selectedCohort = snap.cohort || null;
+  state.selectedCabinet = snap.cab || null;
+  state.selectedShelf = snap.shelf || null;
+  switchView(snap.view || 'overview', true);
 }
-function navBack(){ if(navPos>0){ navPos--; applyNav(navStack[navPos]); } }
-function navForward(){ if(navPos<navStack.length-1){ navPos++; applyNav(navStack[navPos]); } }
-function navRefresh(){
-  const btn=document.getElementById('navRefreshBtn');
-  if(btn){ btn.classList.remove('spin'); void btn.offsetWidth; btn.classList.add('spin'); }
-  switchView(state.view, true);
+function initNav(){
+  const snap = (history.state && history.state.sijil) ? history.state : parseHash();
+  applyNav(snap);
+  recordNav(true);
 }
+window.addEventListener('popstate', function(e){
+  applyNav((e.state && e.state.sijil) ? e.state : parseHash());
+});
+window.addEventListener('hashchange', function(){
+  const snap = parseHash();
+  if(!sameSnap(snap, navSnapshot())) applyNav(snap);
+});
 function switchView(name, fromHistory){
   state.view = name;
   document.querySelectorAll('.view').forEach(v=> v.classList.toggle('active', v.id==='view-'+name));
@@ -68,5 +101,5 @@ function switchView(name, fromHistory){
   if(name==='room') renderRoom();
   if(name==='log') renderLog();
   window.scrollTo({top:0});
-  if(!fromHistory) recordNav(); else updateNavBtns();
+  if(!fromHistory) recordNav();
 }

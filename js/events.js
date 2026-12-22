@@ -66,13 +66,13 @@ document.addEventListener('click', e=>{
   else if(action==='close-drawer') closeDrawer();
   else if(action==='show-in-room') showInRoom(id);
   else if(action==='clear-highlight'){ state.highlightId=null; state.highlightFaculty=null; renderRoom(); }
-  else if(action==='plan-cab'){ state.selectedCabinet = +t.dataset.cab; renderRoom(); }
+  else if(action==='plan-cab'){ state.selectedCabinet = +t.dataset.cab; state.selectedShelf = null; renderRoom(); recordNav(); }
   else if(action==='goto-cabinet'){
     state.selectedCabinet = +t.dataset.cab; state.selectedShelf = null; state.highlightId = null; state.highlightFaculty = null;
     switchView('room');
     setTimeout(()=> document.getElementById('cabSection').scrollIntoView({behavior:'smooth'}), 60);
   }
-  else if(action==='shelf'){ state.selectedShelf = +t.dataset.shelf; renderCabinetFront(); }
+  else if(action==='shelf'){ state.selectedShelf = +t.dataset.shelf; renderCabinetFront(); recordNav(); }
   else if(action==='room-mode'){ state.roomMode = t.dataset.mode; renderRoom(); }
   else if(action==='status-seg'){
     state.filters.status = t.dataset.status; state.showAllResults = false;
@@ -198,10 +198,6 @@ document.getElementById('bellBtn').addEventListener('click', ()=>{
   } else toast('مفيش ملفات متأخرة دلوقتي');
 });
 document.addEventListener('keydown', e=>{
-  if(e.altKey && e.key==='ArrowRight'){ e.preventDefault(); navBack(); }
-  if(e.altKey && e.key==='ArrowLeft'){ e.preventDefault(); navForward(); }
-  if((e.key==='F5' || ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='r'))
-     && document.body.classList.contains('logged-in')){ e.preventDefault(); navRefresh(); }
   if(e.key==='Escape'){ closeModals(); closeDrawer(); hideGlobalResults(); }
   if(e.key==='/' && document.body.classList.contains('logged-in') && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){
     e.preventDefault(); document.getElementById('globalSearch').focus();
