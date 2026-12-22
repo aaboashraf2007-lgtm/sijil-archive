@@ -70,3 +70,13 @@
   .tl-body{flex:1;min-width:0;padding-top:4px}
   .tl-title{font-weight:600;font-size:14.5px}
   .tl-sub{color:var(--ink-2);font-size:13px}
+
+  /* إضافة قائمة كاملة */
+  .add-tabs{margin-bottom:16px}
+  .bulk-note{color:var(--ink-2);font-size:14px;margin-bottom:14px}
+  #bulkNames{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);
+    padding:10px 12px;font-size:15px;line-height:1.9;width:100%;resize:vertical;font-family:inherit}
+  #bulkAddBtn{margin-top:14px}
+  #bulkAddBtn:disabled{opacity:.5;cursor:not-allowed}
+  .csv{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+  .csv-title{font-size:15px;display:flex;align-items:center;gap:8px}
