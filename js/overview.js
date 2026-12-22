@@ -59,25 +59,7 @@ function renderOverview(){
       }).join('')
     + '</div>';
 
-  const missingN = filesWithMissing().length;
-  const tasks = [
-    {task:'intake', ic:'plus', t:'استلم ملف طالب جديد', s:'راجع ورقه، وهنقترح مكانه وملصق QR.'},
-    {task:'find', ic:'search', t:'فين مكانه؟', s:'دور على ملف بالاسم أو كود الطالب أو الرقم القومي، وهنقولك مكانه بالظبط.'},
-    {task:'handout', ic:'out', t:'سلّم ملف لموظف', s:'سجّل مين خده وميعاد رجوعه.'},
-    {task:'receive', ic:'back', t:'استلم ملف راجع', s:'رجّعه مكانه على الرف واقفل السحب.'},
-    {task:'late', ic:'alert', t:'تابع المتأخرات', s:lateN ? lateN+' ملف متأخر ولازم يرجع.' : 'مفيش متأخرات دلوقتي.'},
-    {task:'missing', ic:'clipboard', t:'راجع الورق الناقص', s:missingN ? missingN+' ملف ورقه مش كامل.' : 'كل الملفات ورقها كامل.'},
-    {task:'transfer', ic:'swap', t:'انقل ملف لمكان تاني', s:'غيّر الدولاب أو الرف وسجّل النقل.'},
-    {task:'inventory', ic:'room', t:'اجرد دولاب أو رف', s:'عدّ اللي موجود وقارنه بالمسجل.'},
-    {task:'graduate', ic:'cap', t:'ملف خريج أو سحب نهائي', s:'انقله لدواليب الخريجين أو اقفله.'},
-    {task:'label', ic:'qr', t:'اطبع ملصق QR', s:'ملصق يتلزق على الملف الورقي.'},
-    {task:'faculties', ic:'archive', t:'شوف الكليات والأقسام', s:'ملفات كل قسم ودولابه.'},
-    {task:'report', ic:'report', t:'تقرير آخر اليوم', s:'ملخص اليوم جاهز للنسخ أو التنزيل Excel.'}
-  ];
-  document.getElementById('quickActions').innerHTML = tasks.map(x=>
-    '<button class="qa" data-action="task" data-task="'+x.task+'"><span class="qa-ic">'+icon(x.ic,'lg')+'</span>'
-    + '<span><b>'+x.t+'</b><span>'+x.s+'</span></span></button>').join('');
-
+  renderTodayWork(lateN);
   const feed = [];
   state.files.forEach(f=> f.history.forEach(h=> feed.push({f,h})));
   feed.sort((a,b)=> b.h.at - a.h.at);
@@ -92,4 +74,86 @@ function renderOverview(){
           + '<span class="mr-main"><span class="mr-name">'+m[3]+' '+esc(f.name)+'</span>'
           + '<span class="mr-sub" style="display:block">'+esc(h.by)+' • '+relDays(h.at)+' • '+locText(f)+'</span></span></button>';
       }).join('');
+}
+
+/* شغل النهاردة: بيتبني من حالة الملفات واليوم، مش كروت ثابتة */
+function renderTodayWork(lateN){
+  const now = new Date();
+  const dayNames = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const dow = now.getDay();
+  const sameDay = (a,b)=> a && a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+  const dueToday = state.files.filter(f=> statusOf(f)==='out' && sameDay(f.dueAt, now));
+  const missing = filesWithMissing();
+  const outFiles = state.files.filter(f=> statusOf(f)==='out' && !sameDay(f.dueAt, now));
+  const movesToday = (typeof todayMoves==='function') ? todayMoves().length : 0;
+  /* دفعات لسه فاضية ومستنية ملفاتها */
+  const emptyCohorts = [];
+  FACULTIES.forEach(f=>{
+    (f.cohorts || COHORTS).forEach(c=>{
+      if(!state.files.some(x=> x.faculty===f.id && String(x.year)===String(c) && !x.closed))
+        emptyCohorts.push(deptName(f)+' — دفعة '+c);
+    });
+  });
+  const nearFull = CABINET_LIST.filter(c=> cabinetFill(c) >= 70)
+    .map(c=> ({cab:c, pct:cabinetFill(c), n:cabinetFiles(c).length}))
+    .sort((a,b)=> b.pct-a.pct);
+  /* تركيز اليوم حسب يوم الأسبوع */
+  const focus = {
+    0:'أول الأسبوع: راجع المتأخرات والورق الناقص قبل ما الشغل يتراكم.',
+    1:'يوم شغل عادي: خلّص اللي مستنيك الأول، وبعدين استلم الجديد.',
+    2:'يوم شغل عادي: خلّص اللي مستنيك الأول، وبعدين استلم الجديد.',
+    3:'قرّبنا لآخر الأسبوع: تابع اللي معاده يرجع بكرة والخميس.',
+    4:'آخر الأسبوع: رجّع المسحوب، اجرد دولاب، واعمل تقرير الأسبوع قبل الإجازة.',
+    5:'إجازة نهاية الأسبوع: لو دخلت، بص على المتأخرات بس وسيب الباقي للأحد.',
+    6:'إجازة نهاية الأسبوع: لو دخلت، بص على المتأخرات بس وسيب الباقي للأحد.'
+  }[dow];
+  /* اللي مستنيك، بالأولوية */
+  const pending = [];
+  if(lateN) pending.push({task:'late', ic:'alert', tone:'red', n:lateN,
+    t:lateN+' ملف متأخر ولازم يرجع', s:'عدّى ميعاد رجوعهم. اضغط عشان تعرف كل ملف مع مين.'});
+  if(dueToday.length) pending.push({task:'receive', ic:'clock', tone:'amber', n:dueToday.length,
+    t:dueToday.length+' ملف معاد رجوعه النهاردة', s:'استلمهم ورجّعهم مكانهم على الرف قبل آخر اليوم.'});
+  if(missing.length) pending.push({task:'missing', ic:'clipboard', tone:'amber', n:missing.length,
+    t:missing.length+' ملف ورقه ناقص', s:'كمّل ورقهم من الطلاب وعلّم على اللي استلمته.'});
+  if(outFiles.length) pending.push({task:'receive', ic:'out', tone:'blue', n:outFiles.length,
+    t:outFiles.length+' ملف مسحوب دلوقتي', s:'لسه في ميعادهم، بس خلي عينك عليهم.'});
+  nearFull.forEach(x=> pending.push({task:'inventory', ic:'gauge', tone:'red', n:x.pct+'٪',
+    t:'دولاب '+x.cab+' ('+CABINETS[x.cab]+') مليان '+x.pct+'٪',
+    s:x.n+' ملف. فكّر تنقل أو توسّع قبل ما يمتلئ على الآخر.'}));
+  if(emptyCohorts.length) pending.push({task:'intake', ic:'archive', tone:'blue', n:emptyCohorts.length,
+    t:emptyCohorts.length+' دفعة لسه مفيهاش ملفات',
+    s:emptyCohorts.slice(0,4).join(' • ') + (emptyCohorts.length>4 ? ' • وغيرهم' : '') + '. أول ما توصل ملفاتهم استلمها من هنا.'});
+  if(dow===4) pending.push({task:'report', ic:'report', tone:'blue', n:'الخميس',
+    t:'تقرير آخر الأسبوع', s:'لخّص حركات الأسبوع والمتأخرات قبل الإجازة.'});
+  if(dow===4) pending.push({task:'inventory', ic:'room', tone:'blue', n:'جرد',
+    t:'جرد سريع قبل الإجازة', s:'عدّ دولاب واحد على الأقل وقارنه بالمسجل.'});
+  const quick = [
+    {task:'find', ic:'search', t:'بحث — فين مكانه؟'},
+    {task:'intake', ic:'plus', t:'استلام ملف جديد'},
+    {task:'handout', ic:'out', t:'تسليم لموظف'},
+    {task:'receive', ic:'back', t:'استلام راجع'},
+    {task:'report', ic:'report', t:'تقرير اليوم'}
+  ];
+  const more = [
+    {task:'transfer', t:'نقل ملف'}, {task:'inventory', t:'جرد دولاب'},
+    {task:'graduate', t:'خريج / سحب نهائي'}, {task:'label', t:'ملصق QR'},
+    {task:'faculties', t:'الكليات والأقسام'}
+  ];
+  document.getElementById('todayWork').innerHTML =
+    '<div class="tasks-head"><h3>شغل النهاردة — '+dayNames[dow]+' '+fmtDate(now)+'</h3>'
+    + '<p>'+focus+'</p>'
+    + '<p class="today-moves">حركات النهاردة لحد دلوقتي: <b>'+movesToday+'</b>'
+    + (movesToday ? '' : ' — لسه مفيش حركة اتسجلت النهاردة.')+'</p></div>'
+    + (pending.length
+      ? '<div class="pending-list">' + pending.map(x=>
+          '<button class="pending tone-'+x.tone+'" data-action="task" data-task="'+x.task+'">'
+          + '<span class="qa-ic">'+icon(x.ic)+'</span>'
+          + '<span class="p-main"><b>'+esc(x.t)+'</b><span>'+esc(x.s)+'</span></span>'
+          + '<span class="p-num">'+x.n+'</span></button>').join('') + '</div>'
+      : '<p class="today-clear">'+icon('check')+' مفيش شغل مستنيك النهاردة. كل الملفات في مكانها وورقها كامل.</p>')
+    + '<div class="quick-actions quick-small">' + quick.map(x=>
+        '<button class="qa qa-small" data-action="task" data-task="'+x.task+'">'
+        + '<span class="qa-ic">'+icon(x.ic)+'</span><b>'+x.t+'</b></button>').join('') + '</div>'
+    + '<div class="more-actions">' + more.map(x=>
+        '<button data-action="task" data-task="'+x.task+'">'+x.t+'</button>').join('') + '</div>';
 }

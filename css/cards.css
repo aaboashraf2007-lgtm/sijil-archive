@@ -67,3 +67,30 @@
   .empty{padding:48px 20px;text-align:center;color:var(--ink-2)}
   .empty h3{color:var(--ink);font-size:17px;margin-bottom:6px}
   .load-more{display:flex;justify-content:center;padding:16px}
+
+  /* شغل النهاردة المتغير */
+  .today-moves{margin-top:4px}
+  .pending-list{display:grid;gap:10px;margin-bottom:14px}
+  .pending{display:flex;gap:13px;align-items:center;width:100%;text-align:right;background:var(--surface);
+    border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:var(--r);
+    box-shadow:var(--shadow-sm);padding:14px 16px;transition:border-color .15s,transform .15s}
+  .pending:hover{transform:translateY(-2px)}
+  .pending .qa-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+  .pending .p-main{flex:1;min-width:0}
+  .pending .p-main b{display:block;font-size:15px}
+  .pending .p-main span{display:block;color:var(--ink-2);font-size:13px;line-height:1.55;margin-top:2px}
+  .pending .p-num{font-size:22px;font-weight:700;flex:none}
+  .pending.tone-red{border-inline-start-color:var(--red)} .pending.tone-red .qa-ic{background:var(--red-bg);color:var(--red)} .pending.tone-red .p-num{color:var(--red)}
+  .pending.tone-amber{border-inline-start-color:var(--amber)} .pending.tone-amber .qa-ic{background:var(--amber-bg);color:var(--amber)} .pending.tone-amber .p-num{color:var(--amber)}
+  .pending.tone-blue .qa-ic{background:var(--blue-bg);color:var(--blue)} .pending.tone-blue .p-num{color:var(--blue)}
+  .today-clear{display:flex;gap:10px;align-items:center;background:var(--green-bg);color:var(--green);
+    border-radius:var(--r);padding:16px;font-weight:600;margin-bottom:14px}
+  .quick-small{grid-template-columns:repeat(5,1fr)}
+  .qa-small{align-items:center;padding:12px;gap:10px}
+  .qa-small .qa-ic{width:34px;height:34px}
+  .qa-small b{font-size:13.5px}
+  .more-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .more-actions button{border:1px solid var(--line);background:var(--surface);border-radius:99px;
+    padding:6px 14px;font-size:13px;font-weight:600;color:var(--ink-2)}
+  .more-actions button:hover{color:var(--ink);border-color:var(--line-2)}
+  @media (max-width:900px){.quick-small{grid-template-columns:repeat(2,minmax(0,1fr))}}
