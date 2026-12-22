@@ -4,7 +4,8 @@ const PLAN_POS = {
   1:{left:84,top:4,w:13.5,h:21}, 2:{left:69.5,top:4,w:13.5,h:21},
   3:{left:55,top:4,w:13.5,h:21}, 4:{left:40.5,top:4,w:13.5,h:21},
   5:{left:26,top:4,w:13.5,h:21}, 6:{left:11.5,top:4,w:13.5,h:21},
-  7:{left:2.5,top:30,w:11,h:27}, 8:{left:86.5,top:30,w:11,h:27}
+  7:{left:2.5,top:30,w:11,h:21}, 8:{left:2.5,top:53,w:11,h:21},
+  9:{left:86.5,top:30,w:11,h:21}, 10:{left:86.5,top:53,w:11,h:21}
 };
 function guidePathSvg(hl){
   if(!hl) return '';
@@ -56,8 +57,8 @@ function renderRoom(){
   let html = '<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">'
     + '<path d="M85 60 L85 49.5 A10.5 10.5 0 0 0 74.5 60" fill="none" stroke="var(--wall)" stroke-width=".6" stroke-dasharray="1.6 1.2"/></svg>';
   html += '<span class="plan-label" style="left:75.5%;bottom:4%">الباب</span>';
-  html += '<div class="plan-window" style="left:96.7%;top:63%;width:2.4%;height:23%"></div>';
-  html += '<span class="plan-label" style="left:91.5%;top:72%">شباك</span>';
+  html += '<div class="plan-window" style="left:16%;top:96.5%;width:14%;height:2.4%"></div>';
+  html += '<span class="plan-label" style="left:20%;top:91%">شباك</span>';
   html += '<div class="plan-desk" style="left:35%;top:72%;width:30%;height:19%">'
     + '<span class="pd-t">مكتب شؤون الطلاب</span><span class="pd-s">استلام وتسليم الملفات</span></div>';
   html += guidePathSvg(hl);
