@@ -13,7 +13,7 @@ function showLoginError(msg){
   box.classList.add('show');
 }
 function doLogin(){
-  const code = document.getElementById('loginCode').value.trim();
+  const code = document.getElementById('loginCode').value.trim().toLowerCase();
   const pass = document.getElementById('loginPass').value;
   const user = USERS[code];
   if(!user || user.pass !== pass){
@@ -27,11 +27,15 @@ function doLogin(){
   document.querySelector('.u-name').textContent = user.name;
   document.querySelector('.u-role').textContent = user.role;
   switchView('overview');
+  const wanted = new URLSearchParams(location.search).get('file');
+  if(wanted && fileById(+wanted)) openFile(+wanted);
 }
 function doLogout(){
   currentUser = null;
+  closeDrawer(); closeModals(); hideGlobalResults();
   document.body.classList.remove('logged-in');
   document.getElementById('loginPass').value = '';
+  document.getElementById('loginCode').focus();
 }
 document.getElementById('loginBtn').onclick = doLogin;
 document.getElementById('loginPass').addEventListener('keydown', function(e){
@@ -48,3 +52,4 @@ document.getElementById('forgotLink').onclick = function(){
   showLoginError('دي نسخة تجريبية، كلّم الأدمن يرجّعلك كلمة المرور');
 };
 document.getElementById('logoutBtn').onclick = doLogout;
+document.getElementById('mobileLogoutBtn').onclick = doLogout;

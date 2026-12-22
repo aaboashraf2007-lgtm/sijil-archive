@@ -81,7 +81,7 @@ function openFile(id){
               : ''))
     + '</div>'
     + '<div class="timeline"><h4>الملف ده حصل له إيه قبل كده؟</h4>'+timeline+'</div>';
-  drawQR(document.getElementById('qrCanvas'), 'SIJIL|'+locCode(f)+'|'+f.name+'|'+f.nid, 164);
+  drawQR(document.getElementById('qrCanvas'), fileQrText(f), 164);
   document.getElementById('drawer').classList.add('open');
   document.getElementById('overlay').classList.add('show');
   document.body.style.overflow = 'hidden';

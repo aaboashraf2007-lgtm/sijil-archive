@@ -28,7 +28,7 @@ function openLabel(id){
     + '<canvas id="labelQr" width="300" height="300"></canvas>'
     + '<div class="lc-loc">'+locText(f)+'</div>'
     + '<div class="lc-code mono ltr">'+locCode(f)+'</div>';
-  drawQR(document.getElementById('labelQr'), 'SIJIL|'+locCode(f)+'|'+f.name+'|'+f.nid, 300);
+  drawQR(document.getElementById('labelQr'), fileQrText(f), 300);
   openModal('labelModal');
 }
 

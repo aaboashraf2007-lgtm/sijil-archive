@@ -6,7 +6,7 @@ function facultyStats(id){
   return {
     total:list.length,
     inN:list.filter(f=>statusOf(f)==='in').length,
-    outN:list.filter(f=>statusOf(f)==='out').length,
+    outN:list.filter(f=>statusOf(f)==='out' || statusOf(f)==='late').length,
     lateN:list.filter(f=>statusOf(f)==='late').length
   };
 }

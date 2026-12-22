@@ -20,7 +20,7 @@ function renderLog(){
             + '<span style="min-width:0"><span class="t-name" style="display:block">'+esc(f.name)+'</span>'
             + '<span class="t-sub">'+esc(fac.name)+' • '+YEAR_LABEL[f.year]+'</span></span></span>'
             + '<span class="t-cell t-meta"><b>'+m[3]+'</b><br>'+esc(h.by)+(h.note?' • '+esc(h.note):'')+'</span>'
-            + '<span class="t-loc"><span class="loc-chip">'+icon('pin','sm')+'دولاب '+f.cabinet+' • رف '+f.shelf+'</span></span>'
+            + '<span class="t-loc"><span class="loc-chip">'+icon('pin','sm')+esc(h.loc || locText(f))+'</span></span>'
             + '<span class="t-cell t-status">'+relDays(h.at)+'<br><span style="font-size:12px">'+fmtDate(h.at)+'</span></span>'
             + icon('chevL','row-chev') + '</button>';
         }).join('')

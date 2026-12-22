@@ -1,5 +1,7 @@
 /* صفحة الدخول زي منصة الجامعة */
-  body:not(.logged-in) .app{display:none}
+  body:not(.logged-in) .app,body:not(.logged-in) .mobile-nav{display:none !important}
+  .mobile-logout{display:none}
+  @media (max-width:920px){.mobile-logout{display:inline-flex}}
   body.logged-in .login-screen{display:none}
   .login-screen{min-height:100dvh;display:flex;align-items:center;justify-content:center;
     padding:70px 16px 30px;

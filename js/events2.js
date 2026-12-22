@@ -27,6 +27,7 @@ document.getElementById('withdrawForm').addEventListener('submit', e=>{
   f.withdrawnAt = new Date();
   const dueVal = document.getElementById('wdDue').value;
   f.dueAt = dueVal ? new Date(dueVal+'T12:00:00') : new Date(Date.now()+7*DAY);
+  if(f.dueAt.getTime() < Date.now()-DAY/2){ toast('ميعاد الرجوع عدى خلاص، اختار يوم جاي'); return; }
   f.history.unshift({type:'withdraw', at:new Date(), by:f.holder, note:f.reason, dueAt:f.dueAt, loc:locText(f)});
   closeModals(); refreshAll(); openFile(f.id);
   toast('اتسلّم ملف '+f.name.split(/\s+/).slice(0,2).join(' ')+' إلى '+f.holder
@@ -36,7 +37,7 @@ document.getElementById('rtConfirm').addEventListener('click', ()=>{
   const f = fileById(modalFileId); if(!f) return;
   const holder = f.holder;
   f.status='in'; f.holder=null; f.withdrawnAt=null; f.dueAt=null; f.reason=null;
-  f.history.unshift({type:'return', at:new Date(), by:holder||EMPLOYEES[0], note:'رجع إلى مكانه في '+locText(f), loc:locText(f)});
+  f.history.unshift({type:'return', at:new Date(), by:holder||(currentUser?currentUser.name:EMPLOYEES[0]), note:'رجع إلى مكانه في '+locText(f), loc:locText(f)});
   closeModals(); refreshAll(); openFile(f.id);
   toast('رجع الملف مكانه في '+locText(f));
 });
@@ -45,11 +46,15 @@ document.getElementById('trShelf').addEventListener('change', syncTransferNote);
 document.getElementById('transferForm').addEventListener('submit', e=>{
   e.preventDefault();
   const f = fileById(modalFileId); if(!f) return;
+  const newCab = +document.getElementById('trCabinet').value;
+  const newShelf = +document.getElementById('trShelf').value;
+  if(newCab===f.cabinet && newShelf===f.shelf){ toast('الملف أصلًا في المكان ده'); return; }
+  if(nextPos(newCab,newShelf)>SHELF_SLOTS){ toast('الرف ده مليان، اختار رف تاني'); return; }
   const from = locText(f);
-  f.cabinet = +document.getElementById('trCabinet').value;
-  f.shelf = +document.getElementById('trShelf').value;
+  f.cabinet = newCab;
+  f.shelf = newShelf;
   f.pos = nextPos(f.cabinet, f.shelf);
-  f.history.unshift({type:'transfer', at:new Date(), by:EMPLOYEES[0],
+  f.history.unshift({type:'transfer', at:new Date(), by:(currentUser?currentUser.name:EMPLOYEES[0]),
     note:'اتنقل من '+from+' إلى '+locText(f), loc:locText(f)});
   closeModals(); refreshAll(); openFile(f.id);
   toast('اتنقل ملف '+f.name.split(/\s+/).slice(0,2).join(' ')+' إلى '+locText(f)+' — حدّث الملصق لو لازق عليه المكان القديم');
@@ -57,10 +62,12 @@ document.getElementById('transferForm').addEventListener('submit', e=>{
 document.getElementById('closeForm').addEventListener('submit', e=>{
   e.preventDefault();
   const f = fileById(modalFileId); if(!f) return;
+  if(!isAdmin()){ toast('الإغلاق النهائي للأدمن بس'); return; }
+  if(statusOf(f)!=='in'){ toast('الملف مسحوب مع '+f.holder+'، رجّعه الأول وبعدين اقفله'); return; }
   f.closed = true;
   f.closeReason = document.getElementById('clReason').value;
   f.status = 'in'; f.holder = null; f.withdrawnAt = null; f.dueAt = null; f.reason = null;
-  f.history.unshift({type:'close', at:new Date(), by:EMPLOYEES[0], note:f.closeReason, loc:locText(f)});
+  f.history.unshift({type:'close', at:new Date(), by:(currentUser?currentUser.name:EMPLOYEES[0]), note:f.closeReason, loc:locText(f)});
   closeModals(); refreshAll(); openFile(f.id);
   toast('اتقفل ملف '+f.name.split(/\s+/).slice(0,2).join(' ')+' ('+f.closeReason+') واتشال من الرف');
 });
@@ -71,6 +78,7 @@ document.getElementById('reportCopyBtn').addEventListener('click', ()=>{
   else toast(txt);
 });
 document.getElementById('reportExcelBtn').addEventListener('click', downloadReportExcel);
+document.getElementById('labelPrintBtn').addEventListener('click', ()=> window.print());
 
 document.getElementById('inFaculty').addEventListener('change', ()=> syncSuggestion(true));
 document.getElementById('inCabinet').addEventListener('change', ()=> syncSuggestion(false));
@@ -98,6 +106,11 @@ document.getElementById('addForm').addEventListener('submit', e=>{
     ok=false;
   } else nidField.classList.remove('invalid');
   if(!ok) return;
+  const chosenCab = +document.getElementById('inCabinet').value;
+  const chosenShelf = +document.getElementById('inShelf').value;
+  if(nextPos(chosenCab,chosenShelf)>SHELF_SLOTS){
+    toast('الرف ده مليان، اختار رف أو دولاب تاني'); return;
+  }
   const f = addFileRecord({
     name, nid, seat: seat||'—',
     faculty: document.getElementById('inFaculty').value,
@@ -159,6 +172,8 @@ function showPhotoPreview(){
 }
 document.getElementById('inPhoto').addEventListener('change', e=>{
   const file = e.target.files[0]; if(!file) return;
+  if(!file.type.startsWith('image/')){ toast('اختار ملف صورة'); e.target.value=''; return; }
+  if(file.size > 3*1024*1024){ toast('الصورة كبيرة، اختار صورة أصغر من 3 ميجا'); e.target.value=''; return; }
   const reader = new FileReader();
   reader.onload = ()=>{ pendingPhoto = reader.result; showPhotoPreview(); };
   reader.readAsDataURL(file);

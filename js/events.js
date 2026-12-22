@@ -96,6 +96,7 @@ document.addEventListener('click', e=>{
   }
   else if(action==='toggle-doc'){
     const f = fileById(id); if(!f) return;
+    if(f.closed){ toast('الملف مقفل، افتحه تاني الأول'); return; }
     f.docs = f.docs || {};
     f.docs[t.dataset.doc] = !f.docs[t.dataset.doc];
     const doc = DOCS.find(d=>d.id===t.dataset.doc);
@@ -108,20 +109,24 @@ document.addEventListener('click', e=>{
   else if(action==='transfer') openTransfer(id);
   else if(action==='close-file'){ if(isAdmin()) openCloseFile(id); else toast('الإغلاق النهائي للأدمن بس'); }
   else if(action==='graduate'){
+    if(!isAdmin()){ toast('ملف الخريج للأدمن بس'); return; }
     const f = fileById(id); if(!f) return;
+    if(statusOf(f)!=='in'){ toast('الملف مسحوب دلوقتي، رجّعه الأول وبعدين اعمله ملف خريج'); return; }
+    if(nextPos(8, leastFullShelf(8))>SHELF_SLOTS){ toast('دولاب الخريجين مليان، محتاج مكان جديد'); return; }
     const from = locText(f);
     f.year = 'grad'; f.archive = true;
     f.cabinet = 8; f.shelf = leastFullShelf(8); f.pos = nextPos(8, f.shelf);
-    f.history.unshift({type:'transfer', at:new Date(), by:EMPLOYEES[0],
+    f.history.unshift({type:'transfer', at:new Date(), by:(currentUser?currentUser.name:EMPLOYEES[0]),
       note:'ملف خريج — اتنقل من '+from+' إلى '+locText(f), loc:locText(f)});
     refreshAll(); openFile(f.id);
     toast('بقى ملف خريج واتنقل إلى '+locText(f)+' في دولاب ملفات الخريجين');
   }
   else if(action==='reopen'){
+    if(!isAdmin()){ toast('فتح الملف المقفل للأدمن بس'); return; }
     const f = fileById(id); if(!f) return;
     f.closed = false; f.closeReason = null;
     f.pos = nextPos(f.cabinet, f.shelf);
-    f.history.unshift({type:'deposit', at:new Date(), by:EMPLOYEES[0],
+    f.history.unshift({type:'deposit', at:new Date(), by:(currentUser?currentUser.name:EMPLOYEES[0]),
       note:'الملف اتفتح تاني واتحط في '+locText(f), loc:locText(f)});
     refreshAll(); openFile(f.id);
     toast('اتفتح الملف تاني واتحط في '+locText(f));
@@ -176,7 +181,7 @@ document.getElementById('bellBtn').addEventListener('click', ()=>{
 });
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape'){ closeModals(); closeDrawer(); hideGlobalResults(); }
-  if(e.key==='/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){
+  if(e.key==='/' && document.body.classList.contains('logged-in') && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){
     e.preventDefault(); document.getElementById('globalSearch').focus();
   }
   if(e.key==='Enter' && e.target.classList && e.target.classList.contains('shelf')){

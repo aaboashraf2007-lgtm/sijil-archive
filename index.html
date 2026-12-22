@@ -4,22 +4,22 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="https://dnu.edu.eg/images/logo.webp" />
 <title>سِجِل — أرشيف غرفة شؤون الطلاب</title>
 <!-- سِجِل: أرشيف ملفات الطلبة في أوضة الشؤون. البيانات اللي هنا تجريبية للعرض. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/cards.css">
-  <link rel="stylesheet" href="css/room.css">
-  <link rel="stylesheet" href="css/forms.css">
-  <link rel="stylesheet" href="css/popups.css">
-  <link rel="stylesheet" href="css/mobile.css">
-  <link rel="stylesheet" href="css/login.css">
-  <link rel="stylesheet" href="css/photo.css">
+  <link rel="stylesheet" href="css/base.css?v=20261222b">
+  <link rel="stylesheet" href="css/layout.css?v=20261222b">
+  <link rel="stylesheet" href="css/cards.css?v=20261222b">
+  <link rel="stylesheet" href="css/room.css?v=20261222b">
+  <link rel="stylesheet" href="css/forms.css?v=20261222b">
+  <link rel="stylesheet" href="css/popups.css?v=20261222b">
+  <link rel="stylesheet" href="css/mobile.css?v=20261222b">
+  <link rel="stylesheet" href="css/login.css?v=20261222b">
+  <link rel="stylesheet" href="css/photo.css?v=20261222b">
 </head>
 <body>
 
@@ -42,7 +42,6 @@
     </div>
     <a class="login-forgot" id="forgotLink">نسيت كلمة المرور؟</a>
     <button type="button" class="login-btn" id="loginBtn">تسجيل الدخول</button>
-    <div class="login-lang"><b>العربية</b> &nbsp; English</div>
     <div class="login-hint">نسخة تجريبية للعرض<br>الأدمن: admin &nbsp;|&nbsp; الموظف: employee &nbsp;|&nbsp; كلمة المرور: 1234</div>
   </div>
 </div>
@@ -80,6 +79,7 @@
       <div class="topbar-end">
         <span class="tag" id="demoTag">بيانات تجريبية</span>
         <button class="icon-btn" id="bellBtn" aria-label="تنبيهات الملفات المتأخرة"></button>
+        <button class="icon-btn mobile-logout" id="mobileLogoutBtn" aria-label="تسجيل الخروج" title="تسجيل الخروج">⏻</button>
         <div class="user-chip">
           <span class="avatar">ش</span>
           <span class="u-meta">
@@ -341,6 +341,7 @@
     <div class="label-card" id="labelCard"></div>
     <div class="modal-actions no-print">
       <button type="button" class="btn btn-ghost" data-close-modal>إغلاق</button>
+      <button type="button" class="btn btn-gold" id="labelPrintBtn">اطبع الملصق</button>
     </div>
   </div>
 </div>
@@ -411,29 +412,29 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
-  <script src="js/icons.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/helpers.js"></script>
-  <script src="js/photo.js"></script>
-  <script src="js/demo-data.js"></script>
-  <script src="js/files.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/overview.js"></script>
-  <script src="js/faculties.js"></script>
-  <script src="js/search.js"></script>
-  <script src="js/room.js"></script>
-  <script src="js/cabinet.js"></script>
-  <script src="js/qr.js"></script>
-  <script src="js/file-card.js"></script>
-  <script src="js/actions.js"></script>
-  <script src="js/report.js"></script>
-  <script src="js/excel-data.js"></script>
-  <script src="js/excel-file.js"></script>
-  <script src="js/log.js"></script>
-  <script src="js/add-file.js"></script>
-  <script src="js/events.js"></script>
-  <script src="js/events2.js"></script>
-  <script src="js/login.js"></script>
-  <script src="js/start.js"></script>
+  <script src="js/icons.js?v=20261222b"></script>
+  <script src="js/data.js?v=20261222b"></script>
+  <script src="js/helpers.js?v=20261222b"></script>
+  <script src="js/photo.js?v=20261222b"></script>
+  <script src="js/demo-data.js?v=20261222b"></script>
+  <script src="js/files.js?v=20261222b"></script>
+  <script src="js/nav.js?v=20261222b"></script>
+  <script src="js/overview.js?v=20261222b"></script>
+  <script src="js/faculties.js?v=20261222b"></script>
+  <script src="js/search.js?v=20261222b"></script>
+  <script src="js/room.js?v=20261222b"></script>
+  <script src="js/cabinet.js?v=20261222b"></script>
+  <script src="js/qr.js?v=20261222b"></script>
+  <script src="js/file-card.js?v=20261222b"></script>
+  <script src="js/actions.js?v=20261222b"></script>
+  <script src="js/report.js?v=20261222b"></script>
+  <script src="js/excel-data.js?v=20261222b"></script>
+  <script src="js/excel-file.js?v=20261222b"></script>
+  <script src="js/log.js?v=20261222b"></script>
+  <script src="js/add-file.js?v=20261222b"></script>
+  <script src="js/events.js?v=20261222b"></script>
+  <script src="js/events2.js?v=20261222b"></script>
+  <script src="js/login.js?v=20261222b"></script>
+  <script src="js/start.js?v=20261222b"></script>
 </body>
 </html>

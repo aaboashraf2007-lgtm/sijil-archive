@@ -1,5 +1,6 @@
 "use strict";
-/* ملصق QR */
+/* ملصق QR: الرابط بيفتح بطاقة الملف بعد الدخول، من غير رقم قومي */
+function fileQrText(f){ return location.origin + location.pathname + '?file=' + f.id; }
 function drawQR(canvas, text, size){
   canvas.width = size; canvas.height = size;
   if(window.QRCode && QRCode.toCanvas){

@@ -53,7 +53,9 @@
   }
   @media print{
     body{background:#fff}
-    .app,.mobile-nav,.overlay,.drawer,.toast{display:none !important}
+    .app,.mobile-nav,.overlay,.drawer,.toast,.login-screen{display:none !important}
+    .modal-wrap{display:none !important}
+    #labelModal.show{display:block !important}
     .modal-wrap{position:static;padding:0}
     .modal{box-shadow:none;width:100%}
     .modal .no-print{display:none !important}

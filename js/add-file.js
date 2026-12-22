@@ -55,7 +55,7 @@ function addFileRecord(data){
     cabinet:loc.cabinet, shelf:loc.shelf, pos:loc.pos,
     holder:null, withdrawnAt:null, dueAt:null, reason:null,
     docs:data.docs || {}, photo:data.photo || null, depositedAt:new Date(), history:[] };
-  f.history.push({type:'deposit', at:new Date(), by:EMPLOYEES[0], note:'تم وضع الملف في '+locText(f), loc:locText(f)});
+  f.history.push({type:'deposit', at:new Date(), by:(currentUser?currentUser.name:EMPLOYEES[0]), note:'تم وضع الملف في '+locText(f), loc:locText(f)});
   state.files.push(f);
   return f;
 }
@@ -80,8 +80,9 @@ function importCsv(text){
     const name = cols[0], nid = String(cols[1]||'').replace(/\D/g,''), seat = cols[2];
     const facultyName = cols[3], yearRaw = cols[4];
     if(!name || nid.length!==14 || state.files.some(f=>f.nid===nid)){ skipped++; return; }
-    const fac = FACULTIES.find(f=> normalizeAr(facultyName||'').includes(normalizeAr(f.name))
-                                || normalizeAr(f.name).includes(normalizeAr(facultyName||''))) || FACULTIES[0];
+    const fac = facultyName && FACULTIES.find(f=> normalizeAr(facultyName).includes(normalizeAr(f.name))
+                                || normalizeAr(f.name).includes(normalizeAr(facultyName)));
+    if(!fac){ skipped++; return; }
     let year = parseInt(String(yearRaw||'').replace(/[^\d]/g,''),10);
     if(!(year>=1&&year<=4)){
       const y = normalizeAr(yearRaw||'');
