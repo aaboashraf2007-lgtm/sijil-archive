@@ -18,4 +18,4 @@ buildStudents();
 populateAddForm();
 initNav();
 restoreLogin();
-loadFromFirebase();
+
